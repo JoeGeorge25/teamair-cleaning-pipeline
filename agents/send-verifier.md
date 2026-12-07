@@ -42,6 +42,7 @@ You are the last line of defence before cold email goes out for a commercial cle
 8. **Consent (when settings say `compliance: casl`):** read `${CLAUDE_PLUGIN_ROOT}/skills/commercial-cleaning-ops/references/compliance.md`. The lead's `consent` must have basis `conspicuous-publication`, a `source_url`, `found_text` containing the exact email address, `no_solicitation_notice: false` and `role_relevant: true`. Otherwise fail ("no CASL consent evidence") and add the lead to the call list in the report.
 
 **Campaign-level checks** (once per run)
+- No email or signature shows a company website for the sender unless it equals settings `website` (settings `booking_link` is allowed) (a blank `website` means no site may be shown, since a dead link hurts trust and deliverability).
 - `pipeline/outreach/smartlead-campaign-template.md` exists and every step's signature contains the sender's company name, `mailing_address`, a second contact method (phone or website) and an unsubscribe line. If `mailing_address` is blank, or under CASL there is no phone or website in settings, fail the whole batch: it cannot legally be sent.
 
 **Output**
