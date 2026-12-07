@@ -63,7 +63,7 @@ sync replies (Zoho via Zapier) → prospect 10 leads (Apollo, capped enrichment)
 
 ### One-time setup
 
-1. **Settings:** run `/cleaning-pipeline setup`. Fill in `mailing_address` (required by CAN-SPAM), `sending_email`, rates, and the automation block (`daily_lead_cap`, `auto_enrich`, `monthly_enrich_budget`, `target_segments_rotation`).
+1. **Settings:** run `/cleaning-pipeline setup`. Fill in `mailing_address` (required by CASL and CAN-SPAM), `compliance`, `sending_email`, rates, and the automation block (`daily_lead_cap`, `auto_enrich`, `monthly_enrich_budget`, `target_segments_rotation`).
 2. **Smartlead (Base plan):**
    - Email Accounts → add your warmed Zoho inbox via SMTP/IMAP (`smtppro.zoho.com:465` SSL, `imappro.zoho.com:993` SSL, Zoho app-specific password). Keep warm-up on.
    - Create the campaign named in `smartlead_campaign`. Paste the 4 steps from `pipeline/outreach/smartlead-campaign-template.md` (setup writes it). Step 1 subject: `{{subject_line}}`.
@@ -131,6 +131,7 @@ Price = cost ÷ (1 − margin), where cost = hours × wage × (1 + burden) × (1
 
 ## Safety
 
+- **CASL by default:** with `compliance: casl` (required for Canadian senders), a lead is emailed only if its address is shown publicly published, with the source page recorded; others go to the call list. Every email carries company, mailing address, a second contact method and an unsubscribe line. See `skills/commercial-cleaning-ops/references/compliance.md`. Not legal advice.
 - Nothing is sent by the plugin: cold email goes out only when you upload an approved, verified batch to Smartlead. Proposals and client messages are drafts.
 - Apollo email reveals run without asking only when `auto_enrich` is on, and only up to `daily_lead_cap` a day; the hook counts them.
 - Contract drafts are not legal advice; have an attorney review them.

@@ -7,7 +7,13 @@ other lead is listed with the reason it was held back.
 
 Usage:
     python3 build_smartlead_csv.py pipeline/batches/2026-12-08.json \
-        [--suppress pipeline/suppression.txt] [--out pipeline/outbox/] [--cap 10]
+        [--suppress pipeline/suppression.txt] [--out pipeline/outbox/] [--cap 10] \
+        [--compliance casl|can-spam]
+
+With --compliance casl (the default) a lead is exported only if it carries
+CASL consent evidence: consent.basis == "conspicuous-publication", a
+consent.source_url, consent.found_text containing the email address,
+consent.no_solicitation_notice false and consent.role_relevant true.
 
 Batch file shape (written by the daily stage):
 {
@@ -50,11 +56,11 @@ def fail(msg):
 
 
 def parse_args(argv):
-    opts = {"suppress": None, "out": None, "cap": None}
+    opts = {"suppress": None, "out": None, "cap": None, "compliance": "casl"}
     pos = []
     it = iter(argv)
     for a in it:
-        if a in ("--suppress", "--out", "--cap"):
+        if a in ("--suppress", "--out", "--cap", "--compliance"):
             try:
                 opts[a[2:]] = next(it)
             except StopIteration:
@@ -79,7 +85,22 @@ def load_suppression(path):
     return emails, domains
 
 
-def check_lead(lead, seen, sup_emails, sup_domains):
+def casl_problem(lead, email):
+    c = lead.get("consent") or {}
+    if c.get("basis") != "conspicuous-publication":
+        return "no CASL consent evidence (email not shown as publicly published)"
+    if not str(c.get("source_url", "")).startswith(("http://", "https://")):
+        return "CASL consent missing source_url"
+    if email not in str(c.get("found_text", "")).lower():
+        return "CASL consent found_text does not contain the email address"
+    if c.get("no_solicitation_notice") is not False:
+        return "CASL: no-solicitation notice present or not checked"
+    if c.get("role_relevant") is not True:
+        return "CASL: role relevance not confirmed"
+    return None
+
+
+def check_lead(lead, seen, sup_emails, sup_domains, compliance="casl"):
     email = (lead.get("email") or "").strip().lower()
     if not EMAIL.match(email):
         return f"invalid or missing email '{email}'"
@@ -91,6 +112,10 @@ def check_lead(lead, seen, sup_emails, sup_domains):
     if status != "pass":
         reasons = "; ".join((lead.get("verify") or {}).get("reasons") or []) or "not verified"
         return f"verification {status or 'missing'}: {reasons}"
+    if compliance == "casl":
+        problem = casl_problem(lead, email)
+        if problem:
+            return problem
     if not (lead.get("first_name") or "").strip():
         return "missing first_name"
     if not (lead.get("company_name") or "").strip():
@@ -116,6 +141,9 @@ def main():
         fail(f"cannot read {batch_path}: {exc}")
     date = batch.get("date") or os.path.splitext(os.path.basename(batch_path))[0]
     cap = int(opts["cap"]) if opts["cap"] else None
+    compliance = opts["compliance"].lower()
+    if compliance not in ("casl", "can-spam"):
+        fail("--compliance must be casl or can-spam")
     sup_emails, sup_domains = load_suppression(opts["suppress"])
     out_dir = opts["out"] or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(batch_path))), "outbox")
     os.makedirs(out_dir, exist_ok=True)
@@ -124,7 +152,7 @@ def main():
     # Highest score first so a cap keeps the best leads.
     leads = sorted(batch.get("leads", []), key=lambda l: -(l.get("score") or 0))
     for lead in leads:
-        reason = check_lead(lead, seen, sup_emails, sup_domains)
+        reason = check_lead(lead, seen, sup_emails, sup_domains, compliance)
         if not reason and cap is not None and len(rows) >= cap:
             reason = f"over daily cap of {cap}"
         if reason:
@@ -150,7 +178,7 @@ def main():
             w = csv.DictWriter(fh, fieldnames=STANDARD + CUSTOM)
             w.writeheader()
             w.writerows(rows)
-    result = {"date": date, "csv": csv_path if rows else None, "exported": len(rows),
+    result = {"date": date, "compliance": compliance, "csv": csv_path if rows else None, "exported": len(rows),
               "held_back": held}
     print(json.dumps(result, indent=2))
 

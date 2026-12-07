@@ -38,6 +38,9 @@ sending_email: ""                # the warmed inbox Smartlead sends from, e.g. "
 # GoHighLevel
 ghl_pipeline_name: "Commercial Cleaning"
 
+# Compliance: casl (Canadian sender; strictest, default) | can-spam (US sender, US recipients only)
+compliance: casl
+
 # Automation
 automation_mode: daily-approval  # daily-approval: batch waits for you | manual: run stages by hand
 daily_lead_cap: 10               # new prospects added per weekday run

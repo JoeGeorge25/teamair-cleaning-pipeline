@@ -1,16 +1,95 @@
 {
   "date": "2026-12-08",
   "leads": [
-    {"email": "pat.lee@riverside-dental.example", "first_name": "Pat", "last_name": "Lee", "company_name": "Riverside Dental", "title": "Practice Manager", "website": "riverside-dental.example", "city": "Austin", "state": "TX", "segment": "medical", "grade": "A", "score": 84, "ghl_contact_id": "",
-     "verify": {"status": "pass", "reasons": []},
-     "fields": {"subject_line": "Exam room cleaning at Riverside", "opener": "Saw Riverside Dental added two operatories this fall, which usually means more rooms to turn over every night.", "pain_point": "Most practices we talk to want clinical areas disinfected to label dwell times, not just wiped down.", "cta": "Could I walk the office for 15 minutes next week and send a fixed monthly quote?"}},
-    {"email": "ops@northloop-logistics.example", "first_name": "Sam", "last_name": "Diaz", "company_name": "North Loop Logistics", "title": "Facilities Manager", "city": "Round Rock", "state": "TX", "segment": "warehouse", "grade": "B", "score": 66,
-     "verify": {"status": "fail", "reasons": ["email status: guessed"]},
-     "fields": {"subject_line": "Floors at North Loop", "opener": "x", "pain_point": "y", "cta": "z"}},
-    {"email": "gm@eastside-fitness.example", "first_name": "Ari", "company_name": "Eastside Fitness", "segment": "gym", "grade": "B", "score": 60,
-     "verify": {"status": "pass", "reasons": []},
-     "fields": {"subject_line": "Locker rooms", "opener": "Hi <first name>", "pain_point": "p", "cta": "c"}},
-    {"email": "pat.lee@riverside-dental.example", "first_name": "Pat", "company_name": "Riverside Dental", "score": 50,
-     "verify": {"status": "pass"}, "fields": {"subject_line": "dup", "opener": "dup", "pain_point": "dup", "cta": "dup"}}
+    {
+      "email": "pat.lee@riverside-dental.example",
+      "first_name": "Pat",
+      "last_name": "Lee",
+      "company_name": "Riverside Dental",
+      "title": "Practice Manager",
+      "website": "riverside-dental.example",
+      "city": "Austin",
+      "state": "TX",
+      "segment": "medical",
+      "grade": "A",
+      "score": 84,
+      "ghl_contact_id": "",
+      "verify": {
+        "status": "pass",
+        "reasons": []
+      },
+      "fields": {
+        "subject_line": "Exam room cleaning at Riverside",
+        "opener": "Saw Riverside Dental added two operatories this fall, which usually means more rooms to turn over every night.",
+        "pain_point": "Most practices we talk to want clinical areas disinfected to label dwell times, not just wiped down.",
+        "cta": "Could I walk the office for 15 minutes next week and send a fixed monthly quote?"
+      },
+      "consent": {
+        "basis": "conspicuous-publication",
+        "source_url": "https://riverside-dental.example/our-team",
+        "found_text": "Pat Lee, Practice Manager - pat.lee@riverside-dental.example",
+        "no_solicitation_notice": false,
+        "role_relevant": true,
+        "checked_at": "2026-12-08T09:30:00Z"
+      },
+      "email_status": "verified"
+    },
+    {
+      "email": "ops@northloop-logistics.example",
+      "first_name": "Sam",
+      "last_name": "Diaz",
+      "company_name": "North Loop Logistics",
+      "title": "Facilities Manager",
+      "city": "Round Rock",
+      "state": "TX",
+      "segment": "warehouse",
+      "grade": "B",
+      "score": 66,
+      "verify": {
+        "status": "fail",
+        "reasons": [
+          "email status: guessed"
+        ]
+      },
+      "fields": {
+        "subject_line": "Floors at North Loop",
+        "opener": "x",
+        "pain_point": "y",
+        "cta": "z"
+      }
+    },
+    {
+      "email": "gm@eastside-fitness.example",
+      "first_name": "Ari",
+      "company_name": "Eastside Fitness",
+      "segment": "gym",
+      "grade": "B",
+      "score": 60,
+      "verify": {
+        "status": "pass",
+        "reasons": []
+      },
+      "fields": {
+        "subject_line": "Locker rooms",
+        "opener": "Hi <first name>",
+        "pain_point": "p",
+        "cta": "c"
+      }
+    },
+    {
+      "email": "pat.lee@riverside-dental.example",
+      "first_name": "Pat",
+      "company_name": "Riverside Dental",
+      "score": 50,
+      "verify": {
+        "status": "pass"
+      },
+      "fields": {
+        "subject_line": "dup",
+        "opener": "dup",
+        "pain_point": "dup",
+        "cta": "dup"
+      }
+    }
   ]
 }
