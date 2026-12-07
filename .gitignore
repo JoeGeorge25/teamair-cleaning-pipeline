@@ -1,0 +1,3 @@
+.claude/*.local.md
+pipeline/
+__pycache__/

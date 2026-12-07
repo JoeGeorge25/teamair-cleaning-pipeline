@@ -1,0 +1,10 @@
+{
+  "name": "cleaning-pipeline",
+  "version": "0.1.0",
+  "description": "Full-lifecycle pipeline for commercial cleaning contractors: Apollo.io prospecting, outreach drafting, walkthrough estimating, bids, onboarding and operations, with GoHighLevel as the CRM. Six specialist subagents run by one slash command.",
+  "author": {
+    "name": "cleaning-pipeline contributors"
+  },
+  "license": "MIT",
+  "keywords": ["commercial-cleaning", "janitorial", "sales-pipeline", "estimating", "gohighlevel", "apollo", "operations"]
+}

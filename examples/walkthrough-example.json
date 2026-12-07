@@ -1,0 +1,19 @@
+{
+  "facility": "Example Office Park, Building B (22,000 sq ft, 2 floors)",
+  "visits_per_week": 5,
+  "rates": {"wage": 17.50, "burden_pct": 22, "supplies_pct": 5, "equipment_pct": 3, "overhead_pct": 12, "target_margin_pct": 20},
+  "areas": [
+    {"name": "Open office (carpet)", "sqft": 15000, "rate_sqft_hr": 3500},
+    {"name": "Private offices", "sqft": 3000, "rate_sqft_hr": 2500},
+    {"name": "Lobby & corridors (VCT)", "sqft": 4000, "rate_sqft_hr": 4000}
+  ],
+  "fixtures": [{"name": "Restroom fixtures", "count": 24, "minutes_each": 2.5}],
+  "tasks": [
+    {"name": "Trash & recycling pull", "minutes": 45},
+    {"name": "Breakroom & kitchenette", "minutes": 20}
+  ],
+  "periodic": [
+    {"name": "Strip & wax VCT", "sqft": 4000, "price_per_sqft": 0.35, "times_per_year": 2},
+    {"name": "Carpet extraction", "sqft": 15000, "price_per_sqft": 0.18, "times_per_year": 2}
+  ]
+}
