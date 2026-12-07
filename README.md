@@ -1,5 +1,9 @@
 # cleaning-pipeline
 
+Two markets, chosen by `market` in settings:
+- **`facilities`**: a commercial cleaning contractor uses the pipeline to win cleaning accounts.
+- **`cleaning-contractors`**: TeamAir AI uses it to sell this pipeline, done-for-you, to independent cleaning contractors (offer, pricing and sales playbook in `skills/commercial-cleaning-ops/references/teamair-offer.md`), and deploys it for each client in `facilities` mode.
+
 A Claude Code plugin that runs the full client lifecycle for **commercial cleaning contractors**, with one subagent per stage and GoHighLevel as the CRM.
 
 ```
@@ -85,6 +89,7 @@ Pro adds the API and webhooks. Then: a GHL workflow (Tag added `send-approved` â
 /cleaning-pipeline daily
 /cleaning-pipeline uploaded
 /cleaning-pipeline sync
+/cleaning-pipeline contract-map segur-cleaning
 /cleaning-pipeline verify 2026-12-08
 /cleaning-pipeline prospect medical and dental offices within 20 miles, 10 leads
 /cleaning-pipeline outreach riverside-dental

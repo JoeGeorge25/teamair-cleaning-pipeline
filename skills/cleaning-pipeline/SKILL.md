@@ -1,7 +1,7 @@
 ---
 name: cleaning-pipeline
 description: Run the commercial cleaning contractor pipeline (setup, daily, prospect, outreach, verify, uploaded, sync, estimate, proposal, onboard, operate, status) by delegating each stage to its subagent and syncing GoHighLevel. Use when the user runs /cleaning-pipeline, when a scheduled task runs the daily cleaning pipeline, or when the user asks to "run the cleaning pipeline", "I uploaded today's Smartlead file", "sync replies", "move this lead to the next stage", or "show my cleaning pipeline status".
-argument-hint: <setup|daily|prospect|outreach|verify|uploaded|sync|estimate|proposal|onboard|operate|status> [company, date or criteria]
+argument-hint: <setup|daily|prospect|outreach|verify|uploaded|sync|contract-map|estimate|proposal|onboard|operate|status> [company, date or criteria]
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3:*), Bash(mkdir:*), Bash(ls:*), Bash(date:*), Task, AskUserQuestion
 ---
 
@@ -20,6 +20,7 @@ Run one stage of the commercial cleaning pipeline, or chain stages, by delegatin
 | `daily` | prospect → outreach → verify → export → report | settings, Smartlead template |
 | `uploaded [date]` | (this skill) | batch exported |
 | `sync` | (this skill) | — |
+| `contract-map <contractor>` | `lead-prospector` (Contract Map mode) + `cleaning-estimator` (sample bid) | `market: cleaning-contractors`, contractor lead file |
 | `estimate <company> <walkthrough notes>` | `cleaning-estimator` | walkthrough notes or data |
 | `proposal <company>` | `proposal-writer` | `pipeline/estimates/<slug>*.json` |
 | `onboard <company> <option> <start date>` | `onboarding-coordinator` | proposal, win confirmed by user |
@@ -70,12 +71,20 @@ Detect replies to uploaded batches and update GHL. Sources, by `reply_source` in
 - `zoho-via-zapier`: use the Zapier tools for Zoho Mail (find or search emails) to list messages received since the last sync (`pipeline/.last-sync`) from any email in an uploaded batch. If the Zapier Zoho Mail actions are not enabled, report that once and fall back to manual.
 - `manual`: use replies the user names in the request ("Riverside Dental replied").
 
-For each reply, classify it: **interested** (wants a walkthrough, pricing or a call), **not now**, **wrong person** (note the referral), **opt-out** (asks to stop), or **bounce/auto-reply**. Then:
-- interested → tag `replied` and `hot`, keep the opportunity at **Contacted**, add next action "Book walkthrough with <name> today" at the top of `pipeline/next-actions.md`. Do not reply to the prospect.
+For each reply, classify it: **interested** (wants a walkthrough, pricing, a call, or says yes to the offer), **not now**, **wrong person** (note the referral), **opt-out** (asks to stop), or **bounce/auto-reply**. Then:
+- interested → tag `replied` and `hot`, add next action "Reply to <name> today" at the top of `pipeline/next-actions.md`, and **draft the reply** in `pipeline/replies/<slug>.md` following the reply-to-close playbook (with `market: cleaning-contractors`, the playbook in `${CLAUDE_PLUGIN_ROOT}/skills/commercial-cleaning-ops/references/teamair-offer.md`; include `booking_link`). With `market: cleaning-contractors`, also move the opportunity to **Interested** and, if they said yes to the Contract Map, run the `contract-map` stage for them right away and attach it to the draft. With `market: facilities`, keep the opportunity at **Contacted**. Never send the reply yourself; the report lists drafts waiting to be sent.
 - not now → tag `replied`, `nurture`; next action to follow up in 60 days.
 - wrong person → tag `replied`; add the referred person as a new lead for the next daily run.
 - opt-out or bounce → add the email to `pipeline/suppression.txt`, set DND on the GHL contact (`contacts_update-contact` with `body_dnd: true`), tag `do-not-contact`, mark the opportunity lost with reason "opted out" or "bounced", and tell the user to also remove them in Smartlead.
 Record the sync time in `pipeline/.last-sync` and log every change in `pipeline/activity.md`.
+
+## `contract-map <contractor>` (TeamAir AI lead magnet)
+
+For a cleaning contractor who replied yes:
+1. Delegate to `lead-prospector` in Contract Map mode: 25 facilities in the contractor's service area matching the account types on their website, with decision-maker titles. Free Apollo tools only; no enrichment.
+2. Pick one typical facility from the map and delegate to `cleaning-estimator` for a **sample bid** using clearly labelled assumed rates (the contractor's real rates are unknown): typical DFW wage and the default burden, overhead and margin. Label every assumed number.
+3. Write `pipeline/contract-maps/<slug>.md` (map + sample bid summary + 3 sentences on how it was built + `booking_link` invitation) and, if Google Drive is available, save a copy to the outbox Drive folder and link it in `pipeline/replies/<slug>.md`.
+4. Report the link; the user sends it. When the user confirms it was sent, move the GHL opportunity to **Contract Map Sent**.
 
 ## `status`
 

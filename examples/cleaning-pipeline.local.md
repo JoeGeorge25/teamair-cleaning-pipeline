@@ -38,6 +38,11 @@ sending_email: ""                # the warmed inbox Smartlead sends from, e.g. "
 # GoHighLevel
 ghl_pipeline_name: "Commercial Cleaning"
 
+# Market: facilities (you are the cleaner) | cleaning-contractors (TeamAir AI sells this pipeline to cleaners)
+market: facilities
+offer_file: ""                   # cleaning-contractors only; default skills/commercial-cleaning-ops/references/teamair-offer.md
+booking_link: ""                 # calendar link for walkthrough / demo calls (GHL calendar or Calendly)
+
 # Compliance: casl (Canadian sender; strictest, default) | can-spam (US sender, US recipients only)
 compliance: casl
 
