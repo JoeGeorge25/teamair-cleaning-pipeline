@@ -1,0 +1,14 @@
+{
+  "name": "cleaning-pipeline",
+  "description": "Commercial cleaning contractor pipeline plugin.",
+  "owner": {
+    "name": "cleaning-pipeline contributors"
+  },
+  "plugins": [
+    {
+      "name": "cleaning-pipeline",
+      "source": "./",
+      "description": "Full-lifecycle pipeline for commercial cleaning contractors with daily automated prospecting, verification and Smartlead export."
+    }
+  ]
+}

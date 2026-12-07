@@ -1,8 +1,8 @@
 ---
 name: cleaning-pipeline
-description: Run the commercial cleaning contractor pipeline (setup, prospect, outreach, estimate, proposal, onboard, operate, status) by delegating each stage to its subagent and syncing GoHighLevel. Use when the user runs /cleaning-pipeline or asks to "run the cleaning pipeline", "move this lead to the next stage", or "show my cleaning pipeline status".
-argument-hint: <setup|prospect|outreach|estimate|proposal|onboard|operate|status|run> [company or criteria]
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3:*), Bash(mkdir:*), Bash(ls:*), Task, AskUserQuestion
+description: Run the commercial cleaning contractor pipeline (setup, daily, prospect, outreach, verify, uploaded, sync, estimate, proposal, onboard, operate, status) by delegating each stage to its subagent and syncing GoHighLevel. Use when the user runs /cleaning-pipeline, when a scheduled task runs the daily cleaning pipeline, or when the user asks to "run the cleaning pipeline", "I uploaded today's Smartlead file", "sync replies", "move this lead to the next stage", or "show my cleaning pipeline status".
+argument-hint: <setup|daily|prospect|outreach|verify|uploaded|sync|estimate|proposal|onboard|operate|status> [company, date or criteria]
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3:*), Bash(mkdir:*), Bash(ls:*), Bash(date:*), Task, AskUserQuestion
 ---
 
 # Cleaning Pipeline Orchestrator
@@ -16,12 +16,15 @@ Run one stage of the commercial cleaning pipeline, or chain stages, by delegatin
 | `setup` | (this skill) | — |
 | `prospect <criteria>` | `lead-prospector` | settings |
 | `outreach <company>` | `outreach-writer` | `pipeline/leads/<slug>.md` |
+| `verify [date]` | `send-verifier` | `pipeline/batches/<date>.json` with copy fields |
+| `daily` | prospect → outreach → verify → export → report | settings, Smartlead template |
+| `uploaded [date]` | (this skill) | batch exported |
+| `sync` | (this skill) | — |
 | `estimate <company> <walkthrough notes>` | `cleaning-estimator` | walkthrough notes or data |
 | `proposal <company>` | `proposal-writer` | `pipeline/estimates/<slug>*.json` |
 | `onboard <company> <option> <start date>` | `onboarding-coordinator` | proposal, win confirmed by user |
 | `operate <company> <schedule/inspection/issue/hours> ...` | `operations-manager` | `pipeline/clients/<slug>/` |
 | `status [company]` | (this skill) | — |
-| `run <criteria>` | prospect → outreach | settings |
 
 ## Steps
 
@@ -37,9 +40,42 @@ Stages the user owns (Contacted, Walkthrough Scheduled, Won, Lost) move only on 
 
 1. If `.claude/cleaning-pipeline.local.md` exists, show it and ask what to change.
 2. Otherwise copy `${CLAUDE_PLUGIN_ROOT}/examples/cleaning-pipeline.local.md` to `.claude/cleaning-pipeline.local.md` and ask the user for the required values (company name, service area and radius, wage, burden, overhead, target margin, segments, sender name). Use AskUserQuestion for choices and plain questions for numbers. Never fill in rates yourself.
-3. Ensure `.claude/*.local.md` is in the project's `.gitignore`.
+3. Ensure `.claude/*.local.md` and `.claude/*.count` are in the project's `.gitignore` (unless the user keeps settings in a private repo for scheduled runs). Ask for `mailing_address` and `sending_email`: cold email cannot go out without a physical address.
 4. Check GoHighLevel: list the `ghl` tools; if none are available, explain that `GHL_PIT_TOKEN` must be set (see the plugin README) and that the pipeline still works with local files only. If available, fetch pipelines and confirm the pipeline named in settings exists with the stages in `${CLAUDE_PLUGIN_ROOT}/skills/commercial-cleaning-ops/references/ghl-data-model.md`; list any missing stages for the user to create in the GHL UI. Remind the user that the GHL workflow "Tag added `cleaning-lead` → Create opportunity in this pipeline at New Lead" must exist, since HighLevel's MCP server cannot create opportunities.
 5. Check Apollo.io: confirm the Apollo tools are available; if not, tell the user to connect Apollo.io in their Claude connector settings.
+6. If `sending_platform` is smartlead: write the campaign template (delegate to `outreach-writer`) and walk the user through the Smartlead setup in the plugin README. If `reply_source` is `zoho-via-zapier`, check the Zapier Zoho Mail actions are enabled.
+
+## `daily` (weekday automation)
+
+Runs unattended from a scheduled task, so never stop to ask questions mid-run: if something blocks a step, skip it, record why, and put it in the report. Use today's date (`date +%F`) as `<date>`.
+
+1. **Sync first:** run the `sync` steps below so replies from earlier batches are handled before new leads are added.
+2. **Pick the segment:** use `target_segments_rotation` from settings, one segment per weekday (Monday = first). Skip a segment if `pipeline/batches/` shows it produced no A/B leads in its last two runs, and note it.
+3. **Prospect:** delegate to `lead-prospector` with the segment, service area and `daily_lead_cap`, in daily-run mode (auto enrichment within the cap; write leads into `pipeline/batches/<date>.json`). If the batch has no leads, skip to step 7.
+4. **Write:** delegate to `outreach-writer` in Smartlead mode for the batch file (it creates the campaign template on the first run).
+5. **Verify:** delegate to `send-verifier` for the batch. Send failed copy fields back to `outreach-writer` once, then verify again; leads that still fail stay held.
+6. **Export:** run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/build_smartlead_csv.py pipeline/batches/<date>.json --suppress pipeline/suppression.txt --cap <daily_lead_cap>`. If `outbox_drive_folder` is set and Google Drive tools are available, upload the CSV there (create the folder if needed) and record the link. Set the batch's `"status": "ready"`. Move exported leads' GHL opportunities to **Outreach Drafted** and tag `stage-outreach-drafted`.
+7. **Report:** write `pipeline/reports/<date>.md` and return it as the final message: leads exported (company, buyer, segment, grade, subject line), leads held and why, replies synced, Apollo credits used today and this month, the CSV path or Drive link, and one line: "Approve by uploading the CSV to the Smartlead campaign '<smartlead_campaign>' (tick 'verify emails' on import), then run `/cleaning-pipeline uploaded <date>`."
+8. **Persist:** if the project is a git repository, commit `pipeline/` with message `daily run <date>` and push it.
+
+Uploading the CSV is the approval step: nothing reaches a prospect until the user uploads it. Never attempt to send.
+
+## `uploaded [date]`
+
+The user confirms they uploaded a batch to Smartlead (default: the latest `ready` batch). Set the batch's `"status": "uploaded"` and `"uploaded_at"`, move each exported lead's GHL opportunity to **Contacted**, tag `stage-contacted`, and log it in `pipeline/activity.md`. Add next action "Check replies" for three days later.
+
+## `sync` (replies and opt-outs)
+
+Detect replies to uploaded batches and update GHL. Sources, by `reply_source` in settings:
+- `zoho-via-zapier`: use the Zapier tools for Zoho Mail (find or search emails) to list messages received since the last sync (`pipeline/.last-sync`) from any email in an uploaded batch. If the Zapier Zoho Mail actions are not enabled, report that once and fall back to manual.
+- `manual`: use replies the user names in the request ("Riverside Dental replied").
+
+For each reply, classify it: **interested** (wants a walkthrough, pricing or a call), **not now**, **wrong person** (note the referral), **opt-out** (asks to stop), or **bounce/auto-reply**. Then:
+- interested → tag `replied` and `hot`, keep the opportunity at **Contacted**, add next action "Book walkthrough with <name> today" at the top of `pipeline/next-actions.md`. Do not reply to the prospect.
+- not now → tag `replied`, `nurture`; next action to follow up in 60 days.
+- wrong person → tag `replied`; add the referred person as a new lead for the next daily run.
+- opt-out or bounce → add the email to `pipeline/suppression.txt`, set DND on the GHL contact (`contacts_update-contact` with `body_dnd: true`), tag `do-not-contact`, mark the opportunity lost with reason "opted out" or "bounced", and tell the user to also remove them in Smartlead.
+Record the sync time in `pipeline/.last-sync` and log every change in `pipeline/activity.md`.
 
 ## `status`
 
@@ -47,6 +83,6 @@ Read `pipeline/` (including `activity.md` and `next-actions.md`) and, if availab
 
 ## Rules
 
-- Draft-only: no stage sends email, SMS or sequences, or e-signs. The plugin's hook asks the user before any outbound or credit-spending tool call; do not try to work around it.
+- No stage sends email, SMS or sequences, or e-signs. Sending happens only when the user uploads an approved batch to Smartlead. The plugin's hook asks before any outbound tool call and before enrichment beyond the daily cap; do not try to work around it.
 - Never fabricate company facts, rates, certifications or contact details.
 - Load the `commercial-cleaning-ops` skill when answering cleaning questions directly without an agent.

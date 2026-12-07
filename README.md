@@ -21,6 +21,8 @@ prospect ──▶ outreach ──▶ (you: contact, walkthrough) ──▶ esti
 | Agent | `proposal-writer` | Client-ready proposal or RFP response from the estimate |
 | Agent | `onboarding-coordinator` | Scope of work, contract draft, site checklists, kickoff plan |
 | Agent | `operations-manager` | Crew schedules, inspection scoring, complaint handling, hours vs budget |
+| Agent | `send-verifier` | Pre-send checks: email status, do-not-contact, invented facts, proof points, CAN-SPAM, placeholders |
+| Script | `scripts/build_smartlead_csv.py` | Builds the daily Smartlead import CSV from verified leads only |
 | Hook | `PreToolUse` guard | Asks you before any Apollo/GHL action that sends, enrolls, publishes posts, triggers workflows, deletes, or spends Apollo credits |
 | MCP | `ghl` | HighLevel's official MCP server |
 | Script | `scripts/estimate.py` | Deterministic estimate calculator (no dependencies) |
@@ -48,10 +50,42 @@ claude --plugin-dir /path/to/cleaning-pipeline
 
 Or add the repo to a marketplace and run `claude plugin install cleaning-pipeline@<marketplace>`.
 
+## Daily automation (Smartlead Base)
+
+Each weekday the `daily` stage runs unattended:
+
+```
+sync replies (Zoho via Zapier) → prospect 10 leads (Apollo, capped enrichment) → write per-lead copy
+→ verify → build Smartlead CSV → save to Google Drive → update GHL → report
+```
+
+**Your part, about 2 minutes a day:** upload the CSV to the Smartlead campaign (tick *verify emails* on import, which uses Smartlead's included verification credits), then run `/cleaning-pipeline uploaded`. The upload is the approval: nothing reaches a prospect before it.
+
+### One-time setup
+
+1. **Settings:** run `/cleaning-pipeline setup`. Fill in `mailing_address` (required by CAN-SPAM), `sending_email`, rates, and the automation block (`daily_lead_cap`, `auto_enrich`, `monthly_enrich_budget`, `target_segments_rotation`).
+2. **Smartlead (Base plan):**
+   - Email Accounts → add your warmed Zoho inbox via SMTP/IMAP (`smtppro.zoho.com:465` SSL, `imappro.zoho.com:993` SSL, Zoho app-specific password). Keep warm-up on.
+   - Create the campaign named in `smartlead_campaign`. Paste the 4 steps from `pipeline/outreach/smartlead-campaign-template.md` (setup writes it). Step 1 subject: `{{subject_line}}`.
+   - Campaign settings: stop on reply, plain text, no open/click tracking, sending window on weekdays during business hours, max 30–40 new leads a day per inbox.
+   - When importing each CSV, map the extra columns (`subject_line`, `opener`, `pain_point`, `cta`, `title`, `segment`) as custom fields.
+3. **GoHighLevel:** the pipeline and `cleaning-lead` workflow described under Prerequisites.
+4. **Zapier (reply detection):** in Zapier MCP, enable the **Zoho Mail** read/search actions and connect your Zoho account. The `sync` step reads replies only; the hook asks before any Zapier action that could send.
+5. **Google Drive (optional):** daily CSVs are saved to `outbox_drive_folder`. Leave it blank to use `pipeline/outbox/` only.
+6. **Schedule:** create a weekday scheduled Claude task that opens this project and runs `/cleaning-pipeline daily`, with the Apollo.io, Zapier and Google Drive connectors attached. Cloud runs need the plugin and the `pipeline/` data in a private GitHub repo so each run can load the plugin and commit its results.
+
+### Upgrading to Smartlead Pro
+
+Pro adds the API and webhooks. Then: a GHL workflow (Tag added `send-approved` → Custom Webhook to Smartlead's add-leads endpoint, with the API key kept in GHL) replaces the CSV upload, and a Smartlead reply webhook → GHL Inbound Webhook workflow replaces Zapier reply detection. Set `smartlead_plan: pro` and the approval becomes a single "approve" message.
+
 ## Usage
 
 ```
 /cleaning-pipeline setup
+/cleaning-pipeline daily
+/cleaning-pipeline uploaded
+/cleaning-pipeline sync
+/cleaning-pipeline verify 2026-12-08
 /cleaning-pipeline prospect medical and dental offices within 20 miles, 10 leads
 /cleaning-pipeline outreach riverside-dental
 /cleaning-pipeline estimate example-office-park 22k sq ft office, 2 floors, carpet, 24 restroom fixtures, 5 nights/week
@@ -73,6 +107,11 @@ Moves that belong to you (Contacted, Walkthrough Scheduled, Won, Lost) happen on
 pipeline/
 ├── activity.md
 ├── next-actions.md
+├── batches/<date>.json
+├── outbox/smartlead-<date>.csv
+├── reports/<date>.md
+├── suppression.txt
+├── enrich-log.csv
 ├── leads/<slug>.md
 ├── outreach/<slug>.md
 ├── estimates/<slug>[-option].json
@@ -92,7 +131,8 @@ Price = cost ÷ (1 − margin), where cost = hours × wage × (1 + burden) × (1
 
 ## Safety
 
-- Draft-only: outreach, proposals and client messages are written to files for you to send.
+- Nothing is sent by the plugin: cold email goes out only when you upload an approved, verified batch to Smartlead. Proposals and client messages are drafts.
+- Apollo email reveals run without asking only when `auto_enrich` is on, and only up to `daily_lead_cap` a day; the hook counts them.
 - Contract drafts are not legal advice; have an attorney review them.
 - Production rates and price ranges are industry starting points; replace them with your own measured rates in settings.
 - No alarm codes or passwords are stored anywhere.

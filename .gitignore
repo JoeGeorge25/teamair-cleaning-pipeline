@@ -1,4 +1,5 @@
 .claude/*.local.md
+.claude/*.count
 pipeline/
 __pycache__/
 test-run/

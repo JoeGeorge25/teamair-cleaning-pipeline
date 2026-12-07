@@ -31,8 +31,26 @@ years_in_business: null
 differentiators: []              # e.g. ["Same crew every night", "Photo-verified checklists"]
 references: []                   # client names you have permission to cite
 
+# Required in every cold email (CAN-SPAM): a valid physical postal address
+mailing_address: ""              # e.g. "123 Main St, Suite 4, Austin, TX 78701"
+sending_email: ""                # the warmed inbox Smartlead sends from, e.g. "jordan@brightline-mail.com"
+
 # GoHighLevel
 ghl_pipeline_name: "Commercial Cleaning"
+
+# Automation
+automation_mode: daily-approval  # daily-approval: batch waits for you | manual: run stages by hand
+daily_lead_cap: 10               # new prospects added per weekday run
+auto_enrich: true                # reveal emails without asking, up to daily_lead_cap per day
+monthly_enrich_budget: 220       # stop revealing once this many Apollo credits are used this month
+target_segments_rotation: [medical, office, school, warehouse, property-mgmt]  # one segment per weekday
+
+# Sending
+sending_platform: smartlead      # smartlead | zoho-drafts
+smartlead_plan: base             # base: CSV upload is the daily approval | pro: API + webhooks
+smartlead_campaign: "Commercial Cleaning - Cold"
+outbox_drive_folder: "Cleaning Pipeline/Smartlead Uploads"   # Google Drive folder for daily CSVs (leave blank to skip)
+reply_source: zoho-via-zapier    # how replies are detected on Base: zoho-via-zapier | manual
 ---
 
 # Notes for the agents

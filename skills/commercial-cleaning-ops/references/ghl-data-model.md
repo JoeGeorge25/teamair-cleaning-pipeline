@@ -27,8 +27,8 @@ Pipeline named in settings (default **Commercial Cleaning**), created by the use
 | Stage | Entered when | Agent |
 |---|---|---|
 | New Lead | Lead scored A or B, tagged `cleaning-lead` (workflow creates the opportunity) | lead-prospector |
-| Outreach Drafted | Sequence written, waiting for a human to send | outreach-writer |
-| Contacted | Human confirms first touch sent | (user) |
+| Outreach Drafted | Copy verified and exported to the day's Smartlead CSV | daily run |
+| Contacted | User uploads the batch to Smartlead (`/cleaning-pipeline uploaded`) | uploaded stage |
 | Walkthrough Scheduled | Site visit booked | (user) |
 | Estimating | Walkthrough data received | cleaning-estimator |
 | Proposal Sent | Human confirms proposal sent | proposal-writer |
@@ -42,7 +42,7 @@ Agents move an opportunity only into the stage they own. Stages marked (user) mo
 ## Contacts
 
 - **Fields:** first/last name, email, phone, company name, address, city, state, website, source = "Apollo.io".
-- **Tags:** `cleaning-lead`, segment tag (`seg-office`, `seg-medical`, `seg-school`, `seg-warehouse`, `seg-property-mgmt`, `seg-retail`, `seg-gym`, `seg-church`), grade tag (`grade-a`, `grade-b`), stage tags, `client` once won.
+- **Tags:** `cleaning-lead`, segment tag (`seg-office`, `seg-medical`, `seg-school`, `seg-warehouse`, `seg-property-mgmt`, `seg-retail`, `seg-gym`, `seg-church`), grade tag (`grade-a`, `grade-b`), stage tags, reply tags (`replied`, `hot`, `nurture`), `do-not-contact` (with DND on) for opt-outs and bounces, `client` once won.
 
 ## Opportunities
 
