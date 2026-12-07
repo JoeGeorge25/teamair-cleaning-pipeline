@@ -16,7 +16,7 @@ The plugin's `ghl` MCP server connects to HighLevel's official MCP endpoint with
 
 HighLevel's MCP server has **no tools to create opportunities, add notes or create tasks**. The pipeline works around this:
 
-- **Opportunities are created by a GHL workflow**, not by the agents. The user sets one up once in GHL: *Trigger: Contact Tag added = `cleaning-lead` → Action: Create/Update Opportunity in pipeline "Commercial Cleaning", stage "New Lead", name "{{contact.company_name}} — Commercial Cleaning"*. After tagging a contact, find its opportunity with `opportunities_search-opportunity`; if it is not there yet, say the workflow may be missing or still running and continue with local files.
+- **Opportunities are created by `scripts/ghl_opportunity.py`**, because the MCP server has no create-opportunity tool: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ghl_opportunity.py" --location <ghl_location_id> --pipeline-name "<ghl_pipeline_name>" --contact <contactId> --name "<Company> — <offer>"`. It calls the HighLevel REST API with the same Private Integration Token (`GHL_PIT_TOKEN`; injected by the proxy in Claude cloud sessions), finds the pipeline and stage by name, and is idempotent (returns the contact's existing opportunity in that pipeline). No GHL workflow is needed. Moving stages still uses `opportunities_update-opportunity`.
 - **Stage history goes in tags**: add a `stage-<stage>` tag at each stage (e.g. `stage-estimating`) so it is visible on the contact.
 - **Notes and next actions live in local files**: each stage appends a dated entry to `pipeline/activity.md` (`YYYY-MM-DD | <company> | <stage> | <summary> | <file path>`), and every next human action is appended to `pipeline/next-actions.md` as a checkbox with a due date. `/cleaning-pipeline status` reads both.
 
@@ -26,7 +26,7 @@ Pipeline named in settings (default **Commercial Cleaning**), created by the use
 
 | Stage | Entered when | Agent |
 |---|---|---|
-| New Lead | Lead scored A or B, tagged `cleaning-lead` (workflow creates the opportunity) | lead-prospector |
+| New Lead | Lead scored A or B, tagged `cleaning-lead` (`ghl_opportunity.py` creates the opportunity) | lead-prospector |
 | Outreach Drafted | Copy verified and exported to the day's Smartlead CSV | daily run |
 | Contacted | User uploads the batch to Smartlead (`/cleaning-pipeline uploaded`) | uploaded stage |
 | Walkthrough Scheduled | Site visit booked | (user) |
@@ -54,5 +54,5 @@ Agents move an opportunity only into the stage they own. Stages marked (user) mo
 ## Never
 
 - Use `conversations_send-a-new-message`, email templates, social posting or blog tools.
-- Trigger workflows other than by the `cleaning-lead` tag described above.
+- Trigger or enroll contacts in GHL workflows.
 - Remove tags or delete anything.

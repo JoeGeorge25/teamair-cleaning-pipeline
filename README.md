@@ -42,7 +42,7 @@ prospect ──▶ outreach ──▶ (you: contact, walkthrough) ──▶ esti
      export GHL_PIT_TOKEN="pit-..."
      ```
    - In GHL, create a pipeline named **Commercial Cleaning** with stages: New Lead, Outreach Drafted, Contacted, Walkthrough Scheduled, Estimating, Proposal Sent, Won, Onboarding, Active Account, Lost.
-   - In GHL, create a workflow: **Trigger** Contact Tag Added = `cleaning-lead` → **Action** Create/Update Opportunity in "Commercial Cleaning", stage "New Lead". HighLevel's MCP server cannot create opportunities, notes or tasks, so the plugin tags contacts, moves opportunities the workflow created, and keeps its activity log and next actions in `pipeline/activity.md` and `pipeline/next-actions.md`.
+   - No GHL workflow is needed. HighLevel's MCP server cannot create opportunities, notes or tasks, so `scripts/ghl_opportunity.py` creates opportunities through the REST API with the same token (it sends `GHL_PIT_TOKEN`), and the plugin keeps its activity log and next actions in `pipeline/activity.md` and `pipeline/next-actions.md`.
    Without GHL the pipeline still works with local files only.
 4. **Python 3** for the estimate calculator and hook.
 
@@ -73,7 +73,7 @@ sync replies (Zoho via Zapier) → prospect 10 leads (Apollo, capped enrichment)
    - Create the campaign named in `smartlead_campaign`. Paste the 4 steps from `pipeline/outreach/smartlead-campaign-template.md` (setup writes it). Step 1 subject: `{{subject_line}}`.
    - Campaign settings: stop on reply, plain text, no open/click tracking, sending window on weekdays during business hours, max 30–40 new leads a day per inbox.
    - When importing each CSV, map the extra columns (`subject_line`, `opener`, `pain_point`, `cta`, `title`, `segment`) as custom fields.
-3. **GoHighLevel:** the pipeline and `cleaning-lead` workflow described under Prerequisites.
+3. **GoHighLevel:** the pipeline described under Prerequisites (opportunities are created by `scripts/ghl_opportunity.py`).
 4. **Zapier (reply detection):** in Zapier MCP, enable the **Zoho Mail** read/search actions and connect your Zoho account. The `sync` step reads replies only; the hook asks before any Zapier action that could send.
 5. **Google Drive (optional):** daily CSVs are saved to `outbox_drive_folder`. Leave it blank to use `pipeline/outbox/` only.
 6. **Schedule:** create a weekday scheduled Claude task that opens this project and runs `/cleaning-pipeline daily`, with the Apollo.io, Zapier and Google Drive connectors attached. Cloud runs need the plugin and the `pipeline/` data in a private GitHub repo so each run can load the plugin and commit its results.
