@@ -37,6 +37,7 @@ sending_email: ""                # the warmed inbox Smartlead sends from, e.g. "
 
 # GoHighLevel
 ghl_pipeline_name: "Commercial Cleaning"
+ghl_location_id: ""   # GHL sub-account Location ID (Settings > Business Profile); pass as locationId to ghl tools
 
 # Market: facilities (you are the cleaner) | cleaning-contractors (TeamAir AI sells this pipeline to cleaners)
 market: facilities

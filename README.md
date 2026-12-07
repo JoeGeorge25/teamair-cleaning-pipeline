@@ -35,7 +35,7 @@ prospect ──▶ outreach ──▶ (you: contact, walkthrough) ──▶ esti
 
 1. **Claude Code** with this plugin installed.
 2. **Apollo.io** connected as a Claude connector (claude.ai → Settings → Connectors). Searches are free; enrichment spends credits and the plugin asks first.
-3. **GoHighLevel** Private Integration Token (location-scoped, so no Location ID is needed):
+3. **GoHighLevel** Private Integration Token (plus the sub-account's Location ID, from Settings → Business Profile, saved as `ghl_location_id` in settings):
    - In the GHL sub-account: Settings → Private Integrations → create a token with scopes for contacts (view/edit), opportunities (view/edit), locations (view) and conversations (view).
    - Export it before starting Claude Code (in Claude Code cloud sessions, save it as a network secret for `services.leadconnectorhq.com` instead):
      ```bash

@@ -1,6 +1,6 @@
 # GoHighLevel Data Model
 
-The plugin's `ghl` MCP server connects to HighLevel's official MCP endpoint with a location-scoped Private Integration Token; tools appear as `mcp__plugin_cleaning-pipeline_ghl__<tool>`. The token's location is used automatically, so `locationId` can be left out.
+The plugin's `ghl` MCP server connects to HighLevel's official MCP endpoint with a location-scoped Private Integration Token; tools appear as `mcp__plugin_cleaning-pipeline_ghl__<tool>`. **Always pass `locationId` = settings `ghl_location_id`** on every call that accepts it: contact tools fail with 422 without it (pipeline reads happen to work without it).
 
 ## Tools the pipeline uses (verified against the live server)
 
