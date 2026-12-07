@@ -44,7 +44,7 @@ Write `pipeline/proposals/<slug>.md` with these sections:
 
 If responding to an RFP, first build a compliance matrix (requirement → section where addressed) and follow the RFP's required order and forms; flag any requirement the contractor cannot meet.
 
-In GHL: add a `[Proposal]` note with options and prices and the file path, and create a task "Review and send proposal" due next business day. Move the opportunity to **Proposal Sent** only when the user confirms it was sent.
+Then append to `pipeline/activity.md` and `pipeline/next-actions.md` (see `ghl-data-model.md`; GHL has no notes or tasks tools): a `[Proposal]` activity line with options, prices and file path, and the next action "Review and send proposal" due next business day. Move the GHL opportunity to **Proposal Sent** and tag `stage-proposal-sent` only when the user confirms it was sent.
 
 **Rules**
 - Every price must match the calculator output exactly.

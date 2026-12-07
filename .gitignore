@@ -1,3 +1,4 @@
 .claude/*.local.md
 pipeline/
 __pycache__/
+test-run/

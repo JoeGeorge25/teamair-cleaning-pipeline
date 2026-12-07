@@ -21,7 +21,7 @@ prospect ──▶ outreach ──▶ (you: contact, walkthrough) ──▶ esti
 | Agent | `proposal-writer` | Client-ready proposal or RFP response from the estimate |
 | Agent | `onboarding-coordinator` | Scope of work, contract draft, site checklists, kickoff plan |
 | Agent | `operations-manager` | Crew schedules, inspection scoring, complaint handling, hours vs budget |
-| Hook | `PreToolUse` guard | Asks you before any Apollo/GHL action that sends, enrolls, triggers workflows, deletes, or spends Apollo credits |
+| Hook | `PreToolUse` guard | Asks you before any Apollo/GHL action that sends, enrolls, publishes posts, triggers workflows, deletes, or spends Apollo credits |
 | MCP | `ghl` | HighLevel's official MCP server |
 | Script | `scripts/estimate.py` | Deterministic estimate calculator (no dependencies) |
 
@@ -29,15 +29,14 @@ prospect ──▶ outreach ──▶ (you: contact, walkthrough) ──▶ esti
 
 1. **Claude Code** with this plugin installed.
 2. **Apollo.io** connected as a Claude connector (claude.ai → Settings → Connectors). Searches are free; enrichment spends credits and the plugin asks first.
-3. **GoHighLevel** Private Integration Token:
+3. **GoHighLevel** Private Integration Token (location-scoped, so no Location ID is needed):
    - In the GHL sub-account: Settings → Private Integrations → create a token with scopes for contacts (view/edit), opportunities (view/edit), locations (view) and conversations (view).
-   - Copy the Location ID (Settings → Business Profile).
-   - Export before starting Claude Code:
+   - Export it before starting Claude Code (in Claude Code cloud sessions, save it as a network secret for `services.leadconnectorhq.com` instead):
      ```bash
      export GHL_PIT_TOKEN="pit-..."
-     export GHL_LOCATION_ID="..."
      ```
    - In GHL, create a pipeline named **Commercial Cleaning** with stages: New Lead, Outreach Drafted, Contacted, Walkthrough Scheduled, Estimating, Proposal Sent, Won, Onboarding, Active Account, Lost.
+   - In GHL, create a workflow: **Trigger** Contact Tag Added = `cleaning-lead` → **Action** Create/Update Opportunity in "Commercial Cleaning", stage "New Lead". HighLevel's MCP server cannot create opportunities, notes or tasks, so the plugin tags contacts, moves opportunities the workflow created, and keeps its activity log and next actions in `pipeline/activity.md` and `pipeline/next-actions.md`.
    Without GHL the pipeline still works with local files only.
 4. **Python 3** for the estimate calculator and hook.
 
@@ -72,6 +71,8 @@ Moves that belong to you (Contacted, Walkthrough Scheduled, Won, Lost) happen on
 
 ```
 pipeline/
+├── activity.md
+├── next-actions.md
 ├── leads/<slug>.md
 ├── outreach/<slug>.md
 ├── estimates/<slug>[-option].json

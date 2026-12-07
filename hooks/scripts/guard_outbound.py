@@ -24,7 +24,9 @@ APOLLO_CREDITS = re.compile(
     r"|organizations_bulk_enrich|agent_bulk_enrich)$"
 )
 # GoHighLevel (plugin server "ghl"): anything that sends, triggers or deletes.
-GHL_RISKY = re.compile(r"(send|message|sms|email|workflow|campaign|delete|remove)", re.I)
+GHL_RISKY = re.compile(
+    r"(send|message|sms|email|workflow|campaign|delete|remove"
+    r"|social-media-posting_(create|edit)|blogs_(create|update))", re.I)
 
 
 def main():
@@ -45,9 +47,9 @@ def main():
     elif re.search(r"(^|_)ghl__", tool):
         short = tool.split("__")[-1]
         # Notes and tasks are safe even though they contain no risky words; reads too.
-        if GHL_RISKY.search(short) and not re.search(r"(get|search|list)", short, re.I):
+        if GHL_RISKY.search(short) and not re.search(r"_(get|search|list|fetch|check)", short, re.I):
             reason = ("cleaning-pipeline is draft-only: this GoHighLevel action may send a "
-                      "message, trigger a workflow or delete data. Approve only if intended.")
+                      "message, publish a post, trigger a workflow or delete data. Approve only if intended.")
 
     if reason:
         print(json.dumps({

@@ -37,7 +37,7 @@ Create `pipeline/clients/<slug>/` with:
 3. **checklists.md:** one checklist per area and frequency, written as short imperative items a cleaner can tick, with the color-code and chemical for each area where relevant. These are the same items the QA inspection scores.
 4. **kickoff.md:** kickoff meeting agenda, information to collect (keys/badges, alarm procedure, storage closet, waste and recycling rules, supply par levels, emergency contacts), first-week plan, inspection dates for the first 60 days, and a 30-day check-in.
 
-In GHL: tag the contact `client`, mark the opportunity won and move it to **Onboarding**, add an `[Onboarding]` note with start date and file paths, and create tasks: "Attorney review of contract", "Kickoff meeting", "Collect keys/access", "First inspection" (dated).
+In GHL: add the tags `client` and `stage-onboarding`, and update the opportunity (`body_status` won, stage **Onboarding**). Then append to `pipeline/activity.md` and `pipeline/next-actions.md` (see `ghl-data-model.md`; GHL has no notes or tasks tools): an `[Onboarding]` activity line with the start date and file paths, and next actions "Attorney review of contract", "Kickoff meeting", "Collect keys/access", "First inspection" (dated).
 
 **Rules**
 - Scope must match the won option exactly; flag differences from the proposal.

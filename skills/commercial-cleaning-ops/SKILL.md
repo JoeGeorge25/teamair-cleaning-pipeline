@@ -21,7 +21,7 @@ Read `.claude/cleaning-pipeline.local.md` in the project before any stage. It ho
 | What each facility type needs (office, medical, school, warehouse, retail, gym, church, property management) | `references/facility-specs.md` |
 | Inspection scoring, complaint handling, crew scheduling | `references/qa-and-operations.md` |
 | Ideal client profile, Apollo.io search filters, lead scoring | `references/prospecting-icp.md` |
-| GoHighLevel contacts, opportunities, stages, notes, tasks | `references/ghl-data-model.md` |
+| GoHighLevel tools, contacts, opportunities, stages, workflow setup | `references/ghl-data-model.md` |
 
 ## Core rules
 
@@ -31,12 +31,14 @@ Read `.claude/cleaning-pipeline.local.md` in the project before any stage. It ho
 4. **Draft, don't send.** Outreach, proposals and contracts are drafts for a person to review. Never send email or SMS, enroll contacts in sequences, or e-sign anything.
 5. **Contracts need a lawyer.** Contract text is a draft based on common terms, not legal advice. Say so in the document.
 6. **Compliance by facility.** Medical: OSHA Bloodborne Pathogens, EPA-registered disinfectants with stated dwell times, color-coded microfiber. Schools: green-certified chemicals where required, background checks. Food areas: food-contact-safe sanitizers. Flag these in scope and checklists.
-7. **GoHighLevel is the system of record.** Every lead, bid, client and inspection is reflected in GHL (contact, opportunity stage, notes, tasks). Full documents live in the local `pipeline/` folder; GHL notes carry a summary and the file path.
+7. **GoHighLevel is the system of record.** Every lead, bid, client and inspection is reflected in GHL (contact, tags, opportunity stage and value). HighLevel's MCP server has no notes or tasks tools, so the activity log and next actions live in `pipeline/activity.md` and `pipeline/next-actions.md`, and full documents in the local `pipeline/` folder.
 
 ## Local working files
 
 ```
 pipeline/
+├── activity.md                       # dated log of every stage event
+├── next-actions.md                   # checkbox list of human next steps
 ├── leads/<company-slug>.md          # research, score, contacts, GHL ids
 ├── outreach/<company-slug>.md       # email sequence, call script, LinkedIn notes
 ├── estimates/<company-slug>.json    # walkthrough input to estimate.py
