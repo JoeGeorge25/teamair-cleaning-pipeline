@@ -71,15 +71,16 @@ One 22,000 sq ft office cleaned 5 nights a week bills about $6,000/month (≈ $7
 - Commercial-only or medical/school niche on their site → map of facilities in exactly that niche.
 - Recently founded (2–8 years) and growing → systemise bidding and onboarding before the next 10 accounts.
 
-**Offer in email 1 (interest CTA, no meeting ask):** a free **Dallas Contract Map**: 25 facilities in their area that match the accounts they already serve, with the decision-maker's title, plus one sample priced bid built with their kind of building. CTA: "Want me to send yours over?" Lower friction than asking for a call, and it proves the system works without case studies.
+**Offer in email 1 (interest CTA, no meeting ask, no links):** a 2-page sample made for an example company (sent on request; settings `sample_map_url`), and a free **Dallas Contract Map**: 25 facilities in their area that match the accounts they already serve, with the decision-maker's title, plus one sample priced bid built with their kind of building. CTA: "Want me to send yours over?" Lower friction than asking for a call, and it proves the system works without case studies.
 
-**Sequence:** email 1 offer; email 2 (day 3) one-line bump with a specific facility type from their site; email 3 (day 7) the bidding angle (price a building in minutes); email 4 (day 14) break-up: "should I close your file?".
+**Sequence (as saved in Smartlead):** email 1 offer of the sample and a free map; email 2 (day 3) how the map is built from the buildings they already clean; email 3 (day 7) the bidding angle (a three-option bid from walkthrough notes); email 4 (day 14) break-up: reply "map" any time.
 
 ## Reply-to-close playbook
 
 | Reply | Action (drafted by the pipeline; a person sends) | Target time |
 |---|---|---|
-| "Yes / send it / sure" | Generate their Contract Map (`/cleaning-pipeline contract-map <slug>`), reply with it and the booking link for a 20-minute walkthrough of how it was built | Map within 4 business hours; reply same day |
+| Asks for the sample | Reply with the sample link (settings `sample_map_url`) and offer to build their real map | Same day |
+| "Yes / send it / sure" (their map) | Generate their Contract Map (`/cleaning-pipeline contract-map <slug>`), reply with it and the booking link for a 20-minute walkthrough of how it was built | Map within 4 business hours; reply same day |
 | Asks price | Give the range honestly ("from $597/month done-for-you; most clients choose $997, and founding clients pay less"), then offer the map and call | Same day |
 | "How does it work?" | 3 sentences + map offer + booking link | Same day |
 | Not now | Ask permission to send the map anyway; follow up in 60 days | — |

@@ -43,7 +43,7 @@ ghl_location_id: ""   # GHL sub-account Location ID (Settings > Business Profile
 # Market: facilities (you are the cleaner) | cleaning-contractors (TeamAir AI sells this pipeline to cleaners)
 market: facilities
 offer_file: ""                   # cleaning-contractors only; default skills/commercial-cleaning-ops/references/teamair-offer.md
-sample_map_url: ""               # public link to a sample Contract Map (PDF) shown in email 1
+sample_map_url: ""               # public link to a sample Contract Map (PDF), sent when a prospect asks for it
 booking_link: ""                 # calendar link for walkthrough / demo calls (GHL calendar or Calendly)
 
 # Compliance: casl (Canadian sender; strictest, default) | can-spam (US sender, US recipients only)

@@ -45,9 +45,9 @@ One building priced with the estimator, using typical North Texas numbers. A rea
 |---|---|---|---|---|
 | **Good** | 3 nights a week | 3.7 h a visit, about 49 h a month | **$1,365** | $19,520 |
 | **Better** (recommended for medical) | 5 nights a week | 3.7 h a visit, about 81 h a month | **$2,275** | $30,440 |
-| **Best** | 5 nights + quarterly deep clean | Better + extra periodic work | Quoted per walkthrough | — |
+| **Best** | 5 nights + 1-hour day porter + quarterly floor care | 4.7 h a visit, about 102 h a month | **$2,885** | $40,905 |
 
-\*Annual value includes strip and wax of hard floors twice a year ($1,190 each time) and carpet extraction twice a year ($380 each time).
+\*Annual value includes strip and wax of hard floors ($1,190 each time) and carpet extraction ($380 each time): twice a year on Good and Better, quarterly on Best.
 
 **Better option margin:** about $500 gross profit a month, billed at $28.17 per labor hour. The estimator shows these numbers so the owner can see exactly where the price comes from and adjust it before sending.
 
