@@ -58,6 +58,8 @@ Website: <url> | Apollo org id: <id> | GHL contact id: <id> | GHL opportunity id
 - Franchise brands and their franchisees: Jan-Pro, Coverall, Anago, Vanguard Cleaning Systems, Stratus Building Solutions, Jani-King, City Wide, Office Pride, ServiceMaster Clean, Bonus Building Care, Buildingstars, SERVPRO, Duraclean, CleanNet, System4.
 - Residential maid / housekeeping services, restoration-only firms, staffing agencies, construction-only cleanup, and companies over 100 employees or national facility-service groups.
 
+**Finding the buyer:** with settings `owner_source: website` (default while Apollo is on the trial plan, which blocks people search), the prospector reads each company's website for the owner's name and a published email (see `lead-prospector`, Website owner research). Small cleaning companies usually name the owner on their About page and print an office or owner email on Contact.
+
 **Buyer titles:** Owner, Co-Owner, Founder, President, CEO, General Manager, Director of Operations, Operations Manager, Director of Sales, Business Development Manager.
 
 **Lead score (0–100) for contractors**

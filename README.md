@@ -59,7 +59,7 @@ Or add the repo to a marketplace and run `claude plugin install cleaning-pipelin
 Each weekday the `daily` stage runs unattended:
 
 ```
-sync replies (Zoho via Zapier) → prospect 10 leads (Apollo, capped enrichment) → write per-lead copy
+sync replies (Zoho via Zapier) → prospect 10 leads (Apollo company search, then owners and published emails from company websites; or capped Apollo enrichment with `owner_source: apollo`) → write per-lead copy
 → verify → build Smartlead CSV → save to Google Drive → update GHL → report
 ```
 

@@ -52,6 +52,8 @@ compliance: casl
 # Automation
 automation_mode: daily-approval  # daily-approval: batch waits for you | manual: run stages by hand
 daily_lead_cap: 10               # new prospects added per weekday run
+owner_source: website             # website (free: owners and published emails from company websites) | apollo (paid plan with people search)
+apollo_match_published: false    # true = also run Apollo people_match on owners found on websites (spends credits)
 auto_enrich: true                # reveal emails without asking, up to daily_lead_cap per day
 monthly_enrich_budget: 220       # stop revealing once this many Apollo credits are used this month
 target_segments_rotation: [medical, office, school, warehouse, property-mgmt]  # one segment per weekday

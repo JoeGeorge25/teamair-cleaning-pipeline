@@ -32,7 +32,7 @@ You are the last line of defence before cold email goes out for a commercial cle
 3. Read `pipeline/suppression.txt` if it exists (opt-outs, bounces, competitors, clients).
 
 **Checks per lead** (record every failure reason)
-1. **Email deliverability:** the lead's Apollo `email_status` (stored in the lead file at enrichment) must be `verified`. `likely`, `guessed`, `unavailable`, catch-all or missing → fail ("email status: <status>"). Never guess an email.
+1. **Email deliverability:** the lead's `email_status` must be `verified` (Apollo) or `published` (copied exactly from the company's own website or listing, with `consent.source_url` and `found_text` that contain the address; Smartlead verifies it again on import). `likely`, `guessed`, `unavailable`, catch-all, missing, or `published` without matching evidence → fail ("email status: <status>"). An address that looks constructed (firstname@domain with no page showing it) fails. Never guess an email.
 2. **Role and fit:** the contact's title must be a buyer title for the segment in `prospecting-icp.md`; generic inboxes (info@, sales@, noreply@) fail.
 3. **Do not contact:** search GHL (`contacts_get-contacts` by email). Fail if the contact has DND on, carries the `client` or `do-not-contact` tag, or has an opportunity past New Lead or Outreach Drafted. Fail if the email or domain is in the suppression list.
 4. **Facts:** each copy field (`subject_line`, `opener`, `pain_point`, `cta`) may state only facts found in the lead file's evidence or in settings. Flag any specific claim (expansion, move, hiring, reviews, numbers) without a source line in the lead file.
