@@ -23,6 +23,8 @@ Read `.claude/cleaning-pipeline.local.md` in the project before any stage. It ho
 | Ideal client profile, Apollo.io search filters, lead scoring | `references/prospecting-icp.md` |
 | Email law: CASL consent evidence, CAN-SPAM, unsubscribe handling | `references/compliance.md` |
 | GoHighLevel tools, contacts, opportunities, stages, workflow setup | `references/ghl-data-model.md` |
+| TeamAir AI offer, tiers (Starter / Contract Engine / Full Lifecycle), pricing, sales playbook | `references/teamair-offer.md` |
+| TeamAir AI service proposal layout | `references/teamair-proposal-template.md` |
 
 ## Core rules
 

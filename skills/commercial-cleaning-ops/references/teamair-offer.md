@@ -21,38 +21,45 @@ Competitive anchors (2026 list prices, third-party sources): janitorial appointm
 
 ### Tiers
 
-| | **Contract Engine** | **Full Lifecycle** |
-|---|---|---|
-| Who | Contractors who mainly need more contracts | Contractors who also want bidding, onboarding and QA systematised |
-| Includes | Contract-finding engine, verified outreach (2 sending inboxes, up to 15 new prospects/weekday), reply handling, GHL pipeline, bid estimator, proposal generator, monthly report | Everything in Contract Engine, plus onboarding pack, operations toolkit, 4 sending inboxes (up to 30 prospects/weekday), monthly strategy call |
-| Setup fee | **$1,497** | **$2,497** |
-| Monthly | **$997** | **$1,697** |
-| Term | Month-to-month after a 3-month start | Month-to-month after a 3-month start |
+Promise **monthly volume**, never "every weekday": Smartlead sends on business days, and batches are built 2–3 times a week. Caps protect deliverability and the client's local market (one niche in one area holds a limited number of facilities).
+
+| | **Starter** | **Contract Engine** | **Full Lifecycle** |
+|---|---|---|---|
+| Who | Smaller contractors (about 5–20 employees) adding a steady second lead source | Contractors whose main need is more contracts | Contractors who also want bidding, onboarding and QA systematised |
+| New matched facilities contacted | **Up to 100 / month** | **Up to 250 / month** | **Up to 500 / month** |
+| Sending inboxes (separate warmed domains) | 1 inbox, 1 domain | 2 inboxes, 2 domains | 4 inboxes, 2–4 domains |
+| Includes | Contract-finding engine, verified outreach, reply handling, GHL pipeline, bid estimator, monthly report | Starter + proposal generator, monthly Contract Map refresh | Contract Engine + onboarding pack, operations toolkit, monthly strategy call |
+| Setup fee | **$497** | **$1,497** | **$2,497** |
+| Monthly | **$597** | **$997** | **$1,697** |
+| Term | Month-to-month after a 3-month start | Month-to-month after a 3-month start | Month-to-month after a 3-month start |
+
+**Choosing a tier:** 5–20 employees or a first try at outbound → Starter. 20–60 employees, or a clear capacity to take 2+ new accounts a quarter → Contract Engine. Wants the whole operation systematised, or 60–100 employees → Full Lifecycle. Upgrades take effect next month, with no new setup fee beyond the extra inboxes ($250).
 
 ### Founding-client offer (first 5 Dallas clients; use while there are no case studies)
 - Contract Engine at **$697/month for the first 3 months**, then $997.
 - Setup **$497** (two-thirds off) in exchange for a testimonial and permission to publish results.
 - **Guarantee:** if we have not booked at least **3 qualified walkthroughs in the first 90 days**, month 4 is free and we keep working.
+- Starter is not discounted further; offer founding pricing on Contract Engine to move prospects up.
 
 ### Performance option (for skeptics)
 $497/month plus **$150 per walkthrough that actually happens**, setup $997. Below agency per-appointment rates after their markup, and the client keeps the system.
 
 ### Unit economics (per client per month, estimates)
-| Cost | Contract Engine | Full Lifecycle |
-|---|---|---|
-| Smartlead Base | $39 | $39 |
-| Apollo seat share | $35–65 | $65 |
-| GoHighLevel sub-account share | $30–50 | $30–50 |
-| Domains + Zoho inboxes | $7 | $12 |
-| AI usage | $40 | $60 |
-| Delivery labor (QA, reply review, report; ~4 h / ~7 h at $40) | $160 | $280 |
-| **Total** | **≈ $310–360** | **≈ $460–510** |
-| **Gross margin** | **≈ 64–69%** at $997 | **≈ 70–73%** at $1,697 |
+| Cost | Starter | Contract Engine | Full Lifecycle |
+|---|---|---|---|
+| Smartlead (share of Base/Pro) | $15–39 | $20–39 | $30–39 |
+| Apollo (share of a paid seat) | $15–30 | $20–65 | $40–65 |
+| GoHighLevel sub-account share | $30–50 | $30–50 | $30–50 |
+| Domains + Zoho inboxes | $3 | $7 | $12 |
+| AI usage | $20–30 | $30–50 | $50–60 |
+| Delivery labor (batch review 2–3×/week, replies, maps, report; ~3 h / ~5 h / ~7 h at $40) | $120 | $200 | $280 |
+| **Total** | **≈ $220–260** | **≈ $300–400** | **≈ $460–550** |
+| **Gross margin** | **≈ 57–63%** at $597 | **≈ 60–70%** at $997 | **≈ 68–73%** at $1,697 |
 
-Founding price $697 still clears ≈ 48–55%. Setup fees cover ≈ 8–12 hours of build (domains, inboxes, warm-up, GHL, templates, estimator rates).
+Founding price $697 clears ≈ 43–57% for three months. Tool shares fall as clients are added (one Smartlead or Apollo plan serves several clients); check plan email and credit limits before each new client. Setup fees cover ≈ 4–6 hours (Starter) or 8–12 hours (others) of build: domains, inboxes, warm-up, GHL, templates, estimator rates.
 
 ### Value framing (use in calls, not as a promise)
-One 22,000 sq ft office cleaned 5 nights a week bills about $6,000/month (≈ $72,000/year) in the estimator's example. One new account covers a year of Contract Engine several times over.
+One 22,000 sq ft office cleaned 5 nights a week bills about $6,000/month (≈ $72,000/year) in the estimator's example. One new account covers a year of Contract Engine several times over; a single small medical office (about $1,365–2,275/month) pays for Starter by itself.
 
 ## Cold email to contractors
 
@@ -73,7 +80,7 @@ One 22,000 sq ft office cleaned 5 nights a week bills about $6,000/month (≈ $7
 | Reply | Action (drafted by the pipeline; a person sends) | Target time |
 |---|---|---|
 | "Yes / send it / sure" | Generate their Contract Map (`/cleaning-pipeline contract-map <slug>`), reply with it and the booking link for a 20-minute walkthrough of how it was built | Map within 4 business hours; reply same day |
-| Asks price | Give the range honestly ("from $997/month done-for-you, founding clients less"), then offer the map and call | Same day |
+| Asks price | Give the range honestly ("from $597/month done-for-you; most clients choose $997, and founding clients pay less"), then offer the map and call | Same day |
 | "How does it work?" | 3 sentences + map offer + booking link | Same day |
 | Not now | Ask permission to send the map anyway; follow up in 60 days | — |
 | Referral to someone else | Thank, ask for intro, add referred person as a lead | Same day |
@@ -87,7 +94,7 @@ One 22,000 sq ft office cleaned 5 nights a week bills about $6,000/month (≈ $7
 - *"We get work from referrals."* → Referrals are great and unpredictable; this adds a steady second channel without touching referral relationships.
 - *"We tried lead gen and got junk."* → Every prospect is verified and matched to accounts like the ones you already clean; you see the list before anything is sent.
 - *"AI emails are spammy."* → Sent from separate warmed domains at low volume, each email written from facts about that facility, and checked against anti-spam law before it goes out.
-- *"Too expensive."* → One small office account at $1,500/month pays for it; the guarantee covers the first 90 days.
+- *"Too expensive."* → Starter is $597/month; one small office account at $1,500/month pays for it. On Contract Engine the founding guarantee covers the first 90 days.
 - *"I'm not technical."* → Done-for-you: you get a daily report and booked walkthroughs; the only habit is replying to interested prospects.
 
 ## Funnel expectations (planning numbers, not promises)
