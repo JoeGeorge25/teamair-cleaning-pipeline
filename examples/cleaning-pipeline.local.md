@@ -60,6 +60,7 @@ smartlead_plan: base             # base: CSV upload is the daily approval | pro:
 smartlead_campaign: "Commercial Cleaning - Cold"
 outbox_drive_folder: "Cleaning Pipeline/Smartlead Uploads"   # Google Drive folder for daily CSVs (leave blank to skip)
 reply_source: zoho-via-zapier    # how replies are detected on Base: zoho-via-zapier | manual
+zoho_account_id: ""               # Zoho Mail account id from Zapier (the sync stage reads replies with it)
 ---
 
 # Notes for the agents
