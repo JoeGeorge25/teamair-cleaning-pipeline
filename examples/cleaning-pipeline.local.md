@@ -34,6 +34,7 @@ references: []                   # client names you have permission to cite
 # Required in every cold email (CAN-SPAM): a valid physical postal address
 mailing_address: ""              # e.g. "123 Main St, Suite 4, Austin, TX 78701"
 sending_email: ""                # the warmed inbox Smartlead sends from, e.g. "jordan@brightline-mail.com"
+proposal_email: ""   # main-domain address for proposals, contracts and warm replies (never the cold domain)
 
 # GoHighLevel
 ghl_pipeline_name: "Commercial Cleaning"
