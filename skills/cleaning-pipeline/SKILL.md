@@ -76,6 +76,8 @@ For each reply, classify it: **interested** (wants a walkthrough, pricing, a cal
 - not now → tag `replied`, `nurture`; next action to follow up in 60 days.
 - wrong person → tag `replied`; add the referred person as a new lead for the next daily run.
 - opt-out or bounce → add the email to `pipeline/suppression.txt`, set DND on the GHL contact (`contacts_update-contact` with `body_dnd: true`), tag `do-not-contact`, mark the opportunity lost with reason "opted out" or "bounced", and tell the user to also remove them in Smartlead.
+**First interested reply:** if settings say `owner_source: website` and this is the first reply ever classified interested, add to `pipeline/next-actions.md` and the day's report: "Upgrade Apollo to Basic (about $49–59/month) and switch settings to `owner_source: apollo`, as planned." Do not change settings or plans yourself.
+
 Record the sync time in `pipeline/.last-sync` and log every change in `pipeline/activity.md`.
 
 ## `contract-map <contractor>` (TeamAir AI lead magnet)
