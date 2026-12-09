@@ -82,11 +82,17 @@ Record the sync time in `pipeline/.last-sync` and log every change in `pipeline/
 
 ## `contract-map <contractor>` (TeamAir AI lead magnet)
 
-For a cleaning contractor who replied yes:
-1. Delegate to `lead-prospector` in Contract Map mode: 25 facilities in the contractor's service area matching the account types on their website, with decision-maker titles. Free Apollo tools only; no enrichment.
-2. Pick one typical facility from the map and delegate to `cleaning-estimator` for a **sample bid** using clearly labelled assumed rates (the contractor's real rates are unknown): typical DFW wage and the default burden, overhead and margin. Label every assumed number.
-3. Write `pipeline/contract-maps/<slug>.md` (map + sample bid summary + 3 sentences on how it was built + `booking_link` invitation) and, if Google Drive is available, save a copy to the outbox Drive folder and link it in `pipeline/replies/<slug>.md`.
-4. Report the link; the user sends it. When the user confirms it was sent, move the GHL opportunity to **Contract Map Sent**.
+For a cleaning contractor who replied yes. The deliverable is a PDF in the same layout as the public sample (`assets/TeamAir-Dallas-Contract-Map-Sample.pdf`), made by `scripts/render_contract_map.py`; never hand-write the PDF.
+1. Delegate to `lead-prospector` in Contract Map mode: 25 facilities in the contractor's service area matching the account types on their website, each with name, address (as published; blank if unknown), area, decision-maker title and a short "why it fits" (one line, ≤ 60 characters). Free Apollo tools only; no enrichment.
+2. Pick one typical facility type from the map and delegate to `cleaning-estimator` for a **three-option sample bid** (Good, Better, Best, as in `pricing-model.md`): three walkthrough files `pipeline/estimates/<slug>-map-good.json`, `-better.json`, `-best.json`, all with the same assumed rates (typical DFW wage and the default burden, supplies, equipment, overhead and margin; the contractor's own rates are unknown). Best adds a day porter hour and quarterly floor care; Good is 3 nights a week.
+3. Write `pipeline/contract-maps/<slug>.json` in the shape documented at the top of `scripts/render_contract_map.py` (`"mode": "real"`, `market`, `contractor`, `contractor_description` from their website, the 25 `facilities`, and `bid` pointing at the three walkthrough files with `"recommended": "Better"`), then run:
+   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/render_contract_map.py pipeline/contract-maps/<slug>.json`
+   It writes `<slug>.html` and `<slug>.pdf` next to the JSON and prints the page count and bid numbers. Expect 3 pages (facilities on pages 1–2, bid and plans on page 3); on a page warning, shorten the "why" lines and run it again. If it reports no PDF renderer, tell the user to open the HTML in Chrome and Print → Save as PDF (Letter, background graphics on).
+4. Look at the PDF (render page 1 to an image) before sending: every facility named, no empty cells except unknown addresses, prices match the script output.
+5. If Google Drive is available, upload the PDF as "<Market> Contract Map - <Contractor>.pdf" and share it view-only with anyone with the link. Draft the reply in `pipeline/replies/<slug>.md` with that link (or attach the PDF if Drive is not available) and the `booking_link`.
+6. Report the link; the user sends it. When the user confirms it was sent, move the GHL opportunity to **Contract Map Sent**.
+
+The public sample is generated the same way from `examples/contract-map-sample/sample-contract-map.json` (`"mode": "sample"`); after changing prices or the layout, re-render it into `assets/` and upload a new Drive copy (update settings `sample_map_url`).
 
 ## `status`
 

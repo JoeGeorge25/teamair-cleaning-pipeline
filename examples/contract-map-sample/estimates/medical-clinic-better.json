@@ -1,0 +1,70 @@
+{
+  "facility": "Sample: medical clinic, 6,500 sq ft (Better)",
+  "visits_per_week": 5,
+  "rates": {
+    "wage": 15.0,
+    "burden_pct": 20,
+    "supplies_pct": 6,
+    "equipment_pct": 3,
+    "overhead_pct": 12,
+    "target_margin_pct": 22
+  },
+  "areas": [
+    {
+      "name": "Exam rooms (VCT, disinfect touchpoints)",
+      "sqft": 2400,
+      "rate_sqft_hr": 1800
+    },
+    {
+      "name": "Waiting room & front desk",
+      "sqft": 1200,
+      "rate_sqft_hr": 3000
+    },
+    {
+      "name": "Offices & staff areas (carpet)",
+      "sqft": 1900,
+      "rate_sqft_hr": 3200
+    },
+    {
+      "name": "Corridors (VCT)",
+      "sqft": 1000,
+      "rate_sqft_hr": 4000
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "Restroom fixtures",
+      "count": 8,
+      "minutes_each": 3
+    },
+    {
+      "name": "Exam-room sinks",
+      "count": 10,
+      "minutes_each": 1.5
+    }
+  ],
+  "tasks": [
+    {
+      "name": "Trash, sharps-area wipe-down (no biohazard handling)",
+      "minutes": 20
+    },
+    {
+      "name": "Breakroom",
+      "minutes": 10
+    }
+  ],
+  "periodic": [
+    {
+      "name": "Hard-floor strip & wax",
+      "sqft": 3400,
+      "price_per_sqft": 0.35,
+      "times_per_year": 2
+    },
+    {
+      "name": "Carpet extraction",
+      "sqft": 1900,
+      "price_per_sqft": 0.2,
+      "times_per_year": 2
+    }
+  ]
+}

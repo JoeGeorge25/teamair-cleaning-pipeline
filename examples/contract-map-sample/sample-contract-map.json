@@ -1,0 +1,103 @@
+{
+  "mode": "sample",
+  "market": "Dallas",
+  "contractor": "Example Cleaning Co.",
+  "contractor_description": "a 20-person commercial cleaner in Richardson, TX serving medical and professional offices",
+  "total_facilities": 25,
+  "facilities": [
+    {
+      "name": "Primary-care physician group",
+      "area": "Plano",
+      "decision_maker": "Practice administrator",
+      "why": "Many exam rooms, daily disinfection, 5-night need"
+    },
+    {
+      "name": "Fertility clinic",
+      "area": "Plano",
+      "decision_maker": "Practice manager",
+      "why": "Clinical areas with strict cleanliness standards"
+    },
+    {
+      "name": "Orthopedic clinic",
+      "area": "Richardson",
+      "decision_maker": "Clinic manager",
+      "why": "Exam and procedure rooms, heavy patient traffic"
+    },
+    {
+      "name": "Nonprofit therapy clinic",
+      "area": "Richardson",
+      "decision_maker": "Director of operations",
+      "why": "Treatment rooms plus offices; vendor reviewed yearly"
+    },
+    {
+      "name": "Clinical research site",
+      "area": "Plano",
+      "decision_maker": "Site manager",
+      "why": "Documented cleaning requirements, steady schedule"
+    },
+    {
+      "name": "Mental-health / TMS clinic",
+      "area": "Plano",
+      "decision_maker": "Operations manager",
+      "why": "Treatment rooms and a busy waiting area"
+    },
+    {
+      "name": "Medical services office",
+      "area": "Richardson",
+      "decision_maker": "Office manager",
+      "why": "Office and staff areas, weekday service"
+    },
+    {
+      "name": "Clinical research office",
+      "area": "Richardson",
+      "decision_maker": "Office manager",
+      "why": "Mix of clinical and office space"
+    },
+    {
+      "name": "Legal nonprofit headquarters",
+      "area": "Plano",
+      "decision_maker": "Facilities manager",
+      "why": "Conference rooms, client-facing lobby"
+    },
+    {
+      "name": "Insurance agency",
+      "area": "Plano",
+      "decision_maker": "Office manager",
+      "why": "Small office, fits a 3-night route"
+    },
+    {
+      "name": "Benefits consulting firm",
+      "area": "Richardson",
+      "decision_maker": "Office administrator",
+      "why": "Client-facing reception, steady headcount"
+    },
+    {
+      "name": "Title & insurance services office",
+      "area": "Plano",
+      "decision_maker": "Office manager",
+      "why": "Professional office, predictable scope"
+    }
+  ],
+  "bid": {
+    "title": "Medical clinic, 6,500 sq ft, single floor.",
+    "details": "Exam rooms 2,400 sq ft · waiting room 1,200 sq ft · offices 1,900 sq ft · corridors 1,000 sq ft · 8 restroom fixtures · 10 exam-room sinks.",
+    "recommended": "Better",
+    "options": [
+      {
+        "label": "Good",
+        "service": "3 nights a week",
+        "walkthrough": "estimates/medical-clinic-good.json"
+      },
+      {
+        "label": "Better",
+        "service": "5 nights a week",
+        "walkthrough": "estimates/medical-clinic-better.json"
+      },
+      {
+        "label": "Best",
+        "service": "5 nights + day porter + quarterly floors",
+        "walkthrough": "estimates/medical-clinic-best.json"
+      }
+    ]
+  }
+}

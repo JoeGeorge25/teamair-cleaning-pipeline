@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dallas Contract Map — Sample</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dallas Contract Map — Example Cleaning Co.</title>
 <style>
 @page{size:Letter;margin:0.55in}
 body{font-family:Helvetica,Arial,sans-serif;color:#1d2433;font-size:10pt;line-height:1.35;margin:0}
@@ -7,9 +7,13 @@ h1{font-size:22pt;margin:0;color:#0b3d6e}
 .badge{display:inline-block;background:#e8f1fb;color:#0b3d6e;border-radius:4px;padding:3px 8px;font-size:9pt;font-weight:bold;letter-spacing:.3px}
 h2{font-size:12.5pt;color:#0b3d6e;border-bottom:2px solid #e3e8f0;padding-bottom:3px;margin:12px 0 6px}
 table{border-collapse:collapse;width:100%;font-size:9.5pt}
+table.fac.dense{font-size:8.3pt;line-height:1.22}
+table.fac.dense td{padding:2.5px 5px}
 th{background:#0b3d6e;color:#fff;text-align:left;padding:5px 6px;font-weight:600}
 td{padding:4px 6px;border-bottom:1px solid #e3e8f0;vertical-align:top}
 tr:nth-child(even) td{background:#f7f9fc}
+.addr{color:#55607a;font-size:7.8pt}
+tr{page-break-inside:avoid}
 .steps{display:flex;gap:8px}
 .step{flex:1;background:#f7f9fc;border-left:3px solid #0b3d6e;padding:6px 8px;font-size:9pt}
 .step b{display:block;color:#0b3d6e}
@@ -18,6 +22,7 @@ tr:nth-child(even) td{background:#f7f9fc}
 .note{font-size:8.5pt;color:#55607a}
 .cta{margin-top:16px;background:#0b3d6e;color:#fff;padding:10px 14px;border-radius:6px}
 .cta b{font-size:11.5pt}
+.cta a{color:#fff;font-weight:bold}
 .foot{margin-top:12px;font-size:8.5pt;color:#55607a;border-top:1px solid #e3e8f0;padding-top:6px}
 .page2{page-break-before:always}
 </style></head><body>
@@ -26,16 +31,10 @@ tr:nth-child(even) td{background:#f7f9fc}
 <div class="sub">Prepared for: <b>Example Cleaning Co.</b>, a 20-person commercial cleaner in Richardson, TX serving medical and professional offices<br>Prepared by TeamAir AI</div>
 
 <h2>How your map is built</h2>
-<div class="steps">
-<div class="step"><b>1. Your niche</b>We start from the buildings you already clean, taken from your website.</div>
-<div class="step"><b>2. Right size</b>Facilities with 11–200 staff, where a local manager picks the cleaner.</div>
-<div class="step"><b>3. Your area</b>Inside a short drive of your crews' existing routes.</div>
-<div class="step"><b>4. Quality check</b>Staffing firms, remote-only and out-of-area listings removed by hand.</div>
-<div class="step"><b>5. The buyer</b>The role that signs the cleaning contract at each facility.</div>
-</div>
+<div class="steps"><div class="step"><b>1. Your niche</b>We start from the buildings you already clean, taken from your website.</div><div class="step"><b>2. Right size</b>Facilities with 11–200 staff, where a local manager picks the cleaner.</div><div class="step"><b>3. Your area</b>Inside a short drive of your crews' existing routes.</div><div class="step"><b>4. Quality check</b>Staffing firms, remote-only and out-of-area listings removed by hand.</div><div class="step"><b>5. The buyer</b>The role that signs the cleaning contract at each facility.</div></div>
 
 <h2>Facilities that match your accounts (12 of 25 shown)</h2>
-<table>
+<table class="fac">
 <tr><th>#</th><th>Facility</th><th>Area</th><th>Who decides</th><th>Why it fits you</th></tr>
 <tr><td>1</td><td>Primary-care physician group</td><td>Plano</td><td>Practice administrator</td><td>Many exam rooms, daily disinfection, 5-night need</td></tr>
 <tr><td>2</td><td>Fertility clinic</td><td>Plano</td><td>Practice manager</td><td>Clinical areas with strict cleanliness standards</td></tr>
@@ -55,18 +54,16 @@ tr:nth-child(even) td{background:#f7f9fc}
 <div class="page2"></div>
 <h2>Sample priced bid</h2>
 <p><b>Medical clinic, 6,500 sq ft, single floor.</b> Exam rooms 2,400 sq ft · waiting room 1,200 sq ft · offices 1,900 sq ft · corridors 1,000 sq ft · 8 restroom fixtures · 10 exam-room sinks.</p>
-<table class="opt">
-<tr><th>Option</th><th>Service</th><th>Labor</th><th>Monthly price</th><th>Annual value*</th></tr>
+<table class="opt"><tr><th>Option</th><th>Service</th><th>Labor</th><th>Monthly price</th><th>Annual value*</th></tr>
 <tr><td>Good</td><td>3 nights a week</td><td>3.7 h/visit · ~49 h/month</td><td>$1,365</td><td>$19,520</td></tr>
 <tr class="rec"><td>Better (recommended)</td><td>5 nights a week</td><td>3.7 h/visit · ~81 h/month</td><td>$2,275</td><td>$30,440</td></tr>
 <tr><td>Best</td><td>5 nights + day porter + quarterly floors</td><td>4.7 h/visit · ~102 h/month</td><td>$2,885</td><td>$40,905</td></tr>
 </table>
-<p class="note">*Includes hard-floor strip &amp; wax ($1,190 each) and carpet extraction ($380 each): twice a year on Good and Better, quarterly on Best. Assumptions: $15.00/h wage, 20% payroll burden, 6% supplies, 3% equipment, 12% overhead, 22% target margin. Your bids use your own numbers.</p>
+<p class="note">*Includes hard-floor strip &amp; wax ($1,190 each) and carpet extraction ($380 each): twice a year on Good and Better; quarterly on Best. Assumptions: $15.00/h wage, 20% payroll burden, 6% supplies, 3% equipment, 12% overhead, 22% target margin. Your bids use your own numbers.</p>
 <p>Every bid shows its labor hours and margin: about <b>$500 gross profit a month</b> on the recommended option, so you know a contract is worth winning before you bid.</p>
 
 <h2>Plans</h2>
-<table>
-<tr><th></th><th>Starter</th><th>Contract Engine</th><th>Full Lifecycle</th></tr>
+<table><tr><th></th><th>Starter</th><th>Contract Engine</th><th>Full Lifecycle</th></tr>
 <tr><td><b>Best for</b></td><td>5–20 employees</td><td>Growing crews ready for 2+ new accounts a quarter</td><td>Teams systematising the whole operation</td></tr>
 <tr><td><b>New matched facilities contacted</b></td><td>Up to 100 / month</td><td>Up to 250 / month</td><td>Up to 500 / month</td></tr>
 <tr><td><b>Verified outreach</b> from separate warmed inboxes</td><td>1 inbox</td><td>2 inboxes</td><td>4 inboxes</td></tr>
@@ -77,7 +74,7 @@ tr:nth-child(even) td{background:#f7f9fc}
 <tr><td><b>Monthly</b></td><td><b>$597</b></td><td><b>$997</b></td><td><b>$1,697</b></td></tr>
 <tr><td><b>Setup (one time)</b></td><td>$497</td><td>$1,497</td><td>$2,497</td></tr>
 </table>
-<p class="note">Prospects are contacted on business days. Monthly volumes are maximums that protect your inboxes and your local market. One small medical office at about $1,365–2,275 a month covers Starter on its own.</p>
+<p class="note">Prospects are contacted on business days. Monthly volumes are maximums that protect your inboxes and your local market. One account like the bid above, at about $1,365–$2,275 a month, covers Starter on its own.</p>
 
 <div class="cta"><b>Want the real map for your company?</b><br>Reply to my email with "map". I'll build your Dallas Contract Map with 25 named facilities and send it over free, with no obligation.</div>
 <div class="foot">Joe George, Founder, TeamAir AI · +1 (780) 226-5520 · Box 1532, Camrose, AB T4V 1X4, Canada<br>This sample is for illustration. Prices are examples based on typical North Texas costs, not a quote.</div>
