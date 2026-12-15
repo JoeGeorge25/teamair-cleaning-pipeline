@@ -69,6 +69,13 @@ def visible_text(page):
     return re.sub(r"[ \t\r\f\v]+", " ", text)
 
 
+def same_company(email, domain):
+    """True when the email's domain is the site's domain or the same name without hyphens
+    (e.g. a site at britton-bmi.com publishing tellmemore@brittonbmi.com)."""
+    d = email.split("@")[-1].lower().removeprefix("www.")
+    return d == domain or d.replace("-", "") == domain.replace("-", "")
+
+
 def snippet(text, start, end, width=90):
     s = text[max(0, start - width):min(len(text), end + width)]
     return " ".join(s.split())
@@ -132,6 +139,14 @@ def main():
         text = visible_text(body)
         alltext += " " + text
         mailtos = [html.unescape(m) for m in re.findall(r'(?i)mailto:([^"\'?>\s]+)', body)]
+        # Cloudflare email protection hides addresses that are visible to people on the page.
+        for h in re.findall(r'data-cfemail="([0-9a-fA-F]+)"', body) + \
+                re.findall(r'/cdn-cgi/l/email-protection#([0-9a-fA-F]+)', body):
+            try:
+                k = int(h[:2], 16)
+                mailtos.append("".join(chr(int(h[i:i + 2], 16) ^ k) for i in range(2, len(h), 2)))
+            except ValueError:
+                pass
         for m in list(EMAIL_RE.finditer(text)) + [None] * 0:
             e = m.group(0).strip(".").lower()
             if e in seen_e or e.endswith((".png", ".jpg", ".webp", ".gif", ".svg")) or "sentry" in e or "wixpress" in e:
@@ -139,7 +154,7 @@ def main():
             seen_e.add(e)
             local = e.split("@")[0]
             out["emails"].append({"email": e, "kind": "general" if local in GENERIC else "personal-or-other",
-                                  "on_company_domain": e.endswith("@" + domain), "url": url,
+                                  "on_company_domain": same_company(e, domain), "url": url,
                                   "found_text": snippet(text, m.start(), m.end())})
         for e in mailtos:
             e = e.strip().lower()
@@ -147,8 +162,8 @@ def main():
                 seen_e.add(e)
                 local = e.split("@")[0]
                 out["emails"].append({"email": e, "kind": "general" if local in GENERIC else "personal-or-other",
-                                      "on_company_domain": e.endswith("@" + domain), "url": url,
-                                      "found_text": f"mailto link on page: {e}"})
+                                      "on_company_domain": same_company(e, domain), "url": url,
+                                      "found_text": f"mailto or protected link on page: {e}"})
         for m in PHONE_RE.finditer(text):
             p = re.sub(r"\D", "", m.group(0))[-10:]
             if len(p) == 10 and p not in seen_p:
