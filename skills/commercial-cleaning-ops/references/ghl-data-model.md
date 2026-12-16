@@ -39,6 +39,8 @@ Pipeline named in settings (default **Commercial Cleaning**), created by the use
 
 With `market: cleaning-contractors` (TeamAir AI's own sales), use pipeline **TeamAir AI - Cleaning Contractors** with stages: New Lead, Outreach Drafted, Contacted, Interested, Contract Map Sent, Demo Booked, Proposal Sent, Won, Onboarding, Active Client, Lost. `sync` moves interested replies to **Interested**; the `contract-map` stage moves to **Contract Map Sent** once the user confirms the reply went out; the user moves Demo Booked, Won and Lost.
 
+Follow-ups after a proposal or bid, and AI-drafted replies to them, run as GHL workflows started by the tags `stage-proposal-sent` and `bid-sent`; see `ghl-bid-followup-automation.md`.
+
 Agents move an opportunity only into the stage they own. Stages marked (user) move only when the user says so.
 
 ## Contacts

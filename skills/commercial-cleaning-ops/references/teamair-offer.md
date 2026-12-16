@@ -89,7 +89,7 @@ One 22,000 sq ft office cleaned 5 nights a week bills about $6,000/month (≈ $7
 
 **20-minute call agenda:** 1) their map: 3 best-fit facilities and why (3 min); 2) live demo: price one of their real buildings with the estimator (5 min); 3) show the GHL pipeline and a daily report (3 min); 4) questions: current lead sources, close rate, average contract value, capacity for new accounts (5 min); 5) founding offer and guarantee, send proposal and payment link before hanging up if they say yes (4 min).
 
-**After the call:** proposal (service mode) the same day; follow-ups day 1, 3 and 7; no-shows get two reschedule emails (same day, day 2).
+**After the call:** proposal (service mode) the same day; follow-ups day 1, 3, 7 and 14 run in GHL with AI-drafted replies (`ghl-bid-followup-automation.md`); no-shows get two reschedule emails (same day, day 2).
 
 **Objections**
 - *"We get work from referrals."* → Referrals are great and unpredictable; this adds a steady second channel without touching referral relationships.
