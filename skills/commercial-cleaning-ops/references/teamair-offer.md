@@ -71,9 +71,9 @@ One 22,000 sq ft office cleaned 5 nights a week bills about $6,000/month (≈ $7
 - Commercial-only or medical/school niche on their site → map of facilities in exactly that niche.
 - Recently founded (2–8 years) and growing → systemise bidding and onboarding before the next 10 accounts.
 
-**Offer in email 1 (interest CTA, no meeting ask, no links):** a 2-page sample made for an example company (sent on request; settings `sample_map_url`), and a free **Dallas Contract Map**: 25 facilities in their area that match the accounts they already serve, with the decision-maker's title, plus one sample priced bid built with their kind of building. CTA: "Want me to send yours over?" Lower friction than asking for a call, and it proves the system works without case studies.
+**Offer in email 1 (interest CTA, no meeting ask; the only link is the sample):** a 2-page sample made for an example company, linked as a plain URL (settings `sample_map_url`), and a free **Dallas Contract Map**: 25 facilities in their area that match the accounts they already serve, with the title of the role that usually signs, plus one sample priced bid built with their kind of building. CTA: asks whether they want their own map built Lower friction than asking for a call, and it proves the system works without case studies.
 
-**Sequence (as saved in Smartlead):** email 1 offer of the sample and a free map; email 2 (day 3) how the map is built from the buildings they already clean; email 3 (day 7) the bidding angle (a three-option bid from walkthrough notes); email 4 (day 14) break-up: reply "map" any time.
+**Sequence (as saved in Smartlead):** email 1 links the sample and offers a free map; email 2 (day 3) how the map is built from the buildings they already clean; email 3 (day 7) the bidding angle (a three-option bid from walkthrough notes); email 4 (day 14) break-up: reply "map" any time.
 
 ## Reply-to-close playbook
 
