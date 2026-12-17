@@ -1,7 +1,7 @@
 ---
 name: cleaning-pipeline
 description: Run the commercial cleaning contractor pipeline (setup, daily, prospect, outreach, verify, uploaded, sync, estimate, proposal, onboard, operate, status) by delegating each stage to its subagent and syncing GoHighLevel. Use when the user runs /cleaning-pipeline, when a scheduled task runs the daily cleaning pipeline, or when the user asks to "run the cleaning pipeline", "I uploaded today's Smartlead file", "sync replies", "move this lead to the next stage", or "show my cleaning pipeline status".
-argument-hint: <setup|daily|prospect|outreach|verify|uploaded|sync|contract-map|estimate|proposal|bids|onboard|operate|status> [company, date or criteria]
+argument-hint: <setup|daily|prospect|outreach|verify|uploaded|sync|contract-map|estimate|proposal|bids|map-requests|onboard|operate|status> [company, date or criteria]
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3:*), Bash(mkdir:*), Bash(ls:*), Bash(date:*), Task, AskUserQuestion
 ---
 
@@ -24,6 +24,7 @@ Run one stage of the commercial cleaning pipeline, or chain stages, by delegatin
 | `estimate <company> <walkthrough notes>` | `cleaning-estimator` | walkthrough notes or data |
 | `proposal <company>` | `proposal-writer` | `pipeline/estimates/<slug>*.json` |
 | `bids <client>` | run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/bid_engine.py --client pipeline/clients/<client>.json` (Contract Map Autopilot; see `contract-map-autopilot.md`) and report each bid: facility, Better price, `bid-ready` or `bid-needs-review` with the reason | client file with the contractor's own rates |
+| `map-requests [tick|queue|approve N|daily|weekly]` | run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/map_fulfillment.py <cmd>` (Contract Map request fulfillment). On `tick`: ingest new Buildy form rows (export or webhook file) with `ingest`, verify each id from `unverified` with MailVeri and store it with `record-verify`, then `tick`; report the queue and any alerts. Never set `map_send_enabled` yourself: the user switches sending on. Never contact facilities. | `pipeline/map-fulfillment/map_fulfillment.db` |
 | `onboard <company> <option> <start date>` | `onboarding-coordinator` | proposal, win confirmed by user |
 | `operate <company> <schedule/inspection/issue/hours> ...` | `operations-manager` | `pipeline/clients/<slug>/` |
 | `status [company]` | (this skill) | — |
