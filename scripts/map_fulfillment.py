@@ -12,6 +12,7 @@ Until then, receipts and map emails are written to the outbox as held drafts. Fa
 
 Commands (all take --db, default pipeline/map-fulfillment/map_fulfillment.db):
   init                                  create tables
+  poll-ghl [--dry-run]                  read new GHL contacts tagged map-request (Buildy -> GHL Inbound Webhook)
   ingest --file rows.json               store form rows (Buildy export or webhook payloads, a list or one object)
   webhook < payload.json                store one webhook payload from stdin
   record-verify --id N --status S       record a MailVeri result (VALID, ROLE_ACCOUNT, CATCH_ALL, INVALID, UNKNOWN)
@@ -705,6 +706,42 @@ def queue(con):
                     "widened": json.loads(m["widened"]) if m else None, "pdf": m["pdf_path"] if m else None})
     return out
 
+
+# ---------------------------------------------------------------- GHL intake (Buildy form -> GHL Inbound Webhook)
+
+def ghl_contact_to_row(c, keys):
+    """keys: field id -> fieldKey suffix. Returns a form row for ingest_rows."""
+    cf = {keys.get(f.get("id")): f.get("value") for f in c.get("customFields", []) if keys.get(f.get("id"))}
+    return {"id": cf.get("map_submission_id") or f"ghl-{c['id']}", "first_name": c.get("firstName"),
+            "email": c.get("email"), "company_name": c.get("companyName"),
+            "website": cf.get("map_website") or c.get("website"), "city": cf.get("map_city") or c.get("city"),
+            "service_area": cf.get("map_service_area"), "consent": cf.get("map_consent"),
+            "created_at": cf.get("map_submitted_at") or c.get("dateAdded")}
+
+
+def poll_ghl(con, location, dry=False):
+    from ghl_opportunity import call
+    keys = {f["id"]: f["fieldKey"].split(".", 1)[1] for f in call("GET", f"/locations/{location}/customFields")["customFields"]}
+    found, page = [], 1
+    while True:
+        r = call("POST", "/contacts/search", {"locationId": location, "page": page, "pageLimit": 100,
+                                              "filters": [{"field": "tags", "operator": "contains", "value": ["map-request"]}]})
+        cs = r.get("contacts", [])
+        found += [c for c in cs if "map-request-ingested" not in (c.get("tags") or [])]
+        if len(cs) < 100:
+            break
+        page += 1
+    results = []
+    for c in found:
+        row = ghl_contact_to_row(c, keys)
+        if dry:
+            results.append({"contact": c["id"], "would_ingest": True})
+            continue
+        res = ingest_rows(con, [row], "buildy-ghl")
+        call("POST", f"/contacts/{c['id']}/tags", {"tags": ["map-request-ingested"]})
+        results.append({"contact": c["id"], **res[0]})
+    return {"new_contacts": len(found), "results": results}
+
 # ---------------------------------------------------------------- cli
 
 def main():
@@ -721,6 +758,7 @@ def main():
     ap.add_argument("--facility")
     ap.add_argument("--customer")
     ap.add_argument("--until")
+    ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--site-fixtures", help="test only: JSON {domain: page text} instead of reading websites")
     a = ap.parse_args()
     con = db(a.db)
@@ -731,6 +769,9 @@ def main():
     elif c == "ingest":
         data = json.load(open(a.file))
         res = ingest_rows(con, data if isinstance(data, list) else [data], a.source)
+    elif c == "poll-ghl":
+        loc = settings().get("ghl_location_id", "").strip('"')
+        res = poll_ghl(con, loc, dry=a.dry_run)
     elif c == "webhook":
         data = json.load(sys.stdin)
         res = ingest_rows(con, data if isinstance(data, list) else [data], a.source + "-webhook")
@@ -777,7 +818,9 @@ def main():
     elif c == "send":
         res = send(con)
     elif c == "tick":
-        res = {"built": process(con, fx), "alerts": check_late(con)}
+        loc = settings().get("ghl_location_id", "").strip('"')
+        intake = poll_ghl(con, loc) if loc and not fx else {"skipped": "no GHL location or test run"}
+        res = {"intake": intake, "built": process(con, fx), "alerts": check_late(con)}
     elif c == "daily":
         res = daily(con)
     elif c == "weekly":
