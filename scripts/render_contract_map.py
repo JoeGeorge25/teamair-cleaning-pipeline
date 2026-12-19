@@ -224,6 +224,8 @@ def build_html(m, settings, base):
         name = esc(f.get("name", ""))
         if not sample and f.get("address"):
             name += f'<br><span class="addr">{esc(f["address"])}</span>'
+        if not sample and f.get("source"):
+            name += f'<br><span class="addr">Source: {esc(f["source"])}</span>'
         rows.append(f'<tr><td>{i}</td><td>{name}</td><td>{esc(f.get("area", ""))}</td>'
                     f'<td>{esc(f.get("decision_maker", ""))}</td><td>{esc(f.get("why", ""))}</td></tr>')
     dense = " dense" if len(fac) > 14 else ""
