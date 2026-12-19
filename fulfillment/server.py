@@ -126,7 +126,7 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "map-fulfillment"
 
     def log_message(self, fmt, *args):      # access log without query strings or tokens
-        sys.stderr.write(f"{core.iso(core.now())} {self.command} {re.sub(r'/[A-Za-z0-9_-]{20,}', '/<token>', self.path)}\n")
+        sys.stdout.write(f"{core.iso(core.now())} {self.command} {re.sub(r'/[A-Za-z0-9_-]{20,}', '/<token>', self.path)}\n")
 
     def reply(self, code, obj=None, raw=None, ctype="application/json"):
         data = raw if raw is not None else json.dumps(obj, default=str).encode()
