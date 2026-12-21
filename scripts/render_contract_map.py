@@ -57,6 +57,7 @@ PLANS = [
     ("<b>Reply handling, pipeline, daily report</b>", ["✓", "✓", "✓"]),
     ("<b>Bid estimator</b>", ["✓", "✓", "✓"]),
     ("<b>Proposal generator</b>", ["—", "✓", "✓"]),
+    ("<b>Monthly Contract Map</b>: 25 new facilities, held for you 90 days", ["Add-on $297/mo", "✓", "✓"]),
     ("<b>Onboarding pack, QA &amp; operations toolkit</b>", ["—", "—", "✓"]),
     ("<b>Monthly</b>", ["<b>$597</b>", "<b>$997</b>", "<b>$1,697</b>"]),
     ("<b>Setup (one time)</b>", ["$497", "$1,497", "$2,497"]),

@@ -35,6 +35,15 @@ Promise **monthly volume**, never "every weekday": Smartlead sends on business d
 
 **Choosing a tier:** 5–20 employees or a first try at outbound → Starter. 20–60 employees, or a clear capacity to take 2+ new accounts a quarter → Contract Engine. Wants the whole operation systematised, or 60–100 employees → Full Lifecycle. Upgrades take effect next month, with no new setup fee beyond the extra inboxes ($250).
 
+### Add-on: Monthly Contract Map ($297/month, Starter and Performance option)
+Included in Contract Engine and Full Lifecycle. Starter and Performance clients can add it for **$297/month**, month-to-month, no setup fee.
+- **What they get:** each month, a fresh Contract Map of **25 new facilities** in their service area that match the buildings they clean, with address, the role that usually signs the cleaning contract, and the source of each row. Same QA as the free map: never padded; if fewer than 25 qualify, the map widens the radius or building type and says so.
+- **Held for them:** no other TeamAir client gets the same facility for **90 days**. Say exactly that; never "exclusive territory" or "no competitor will contact them", since other vendors can.
+- **What it is not:** the add-on does not contact anyone. Starter outreach covers up to 100 facilities a month; the map tells them which accounts to pursue themselves (walk-ins, calls, referrals) or to add to outreach.
+- **Selling line:** "The free map showed you 25. The add-on gives you 25 new ones every month, held for you for 90 days." Offer it after the free map is delivered, or when a Starter client asks for more accounts.
+- **Delivery cost:** about 1 hour of review at $40 plus data costs ≈ $50–60, so ≈ 80% margin. The pool must hold enough unclaimed facilities: check the pool report's months of supply before selling it in a city.
+- **Supply limit:** sell it only where the pool report shows at least 6 months of supply for that client's area at current claims.
+
 ### Founding-client offer (first 5 Dallas clients; use while there are no case studies)
 - Contract Engine at **$697/month for the first 3 months**, then $997.
 - Setup **$497** (two-thirds off) in exchange for a testimonial and permission to publish results.
