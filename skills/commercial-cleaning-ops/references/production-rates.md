@@ -18,7 +18,6 @@ Typical routine-cleaning rates for one trained worker using standard equipment (
 | Warehouse floor (dust mop only) | 10,000 | 8,000 | 6,000 |
 | Retail sales floor | 4,500 | 3,500 | 2,500 |
 | Fitness center floor | 3,000 | 2,500 | 1,800 |
-| Church sanctuary (pews) | 4,000 | 3,000 | 2,000 |
 | Common areas, apartment/HOA | 5,000 | 4,000 | 3,000 |
 
 ## Fixtures and per-item tasks (minutes each)

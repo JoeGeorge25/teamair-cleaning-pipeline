@@ -44,11 +44,10 @@ RATES = {
     "warehouse": (10000, 8000, 6000),
     "retail": (4500, 3500, 2500),
     "gym": (3000, 2500, 1800),
-    "church": (4000, 3000, 2000),
     "common-area": (5000, 4000, 3000),
 }
 LABEL = {"office": "office", "medical": "medical clinic", "dental": "dental office", "school": "school",
-         "warehouse": "warehouse", "retail": "retail store", "gym": "fitness center", "church": "church",
+         "warehouse": "warehouse", "retail": "retail store", "gym": "fitness center",
          "common-area": "property common areas"}
 DENSITY = {"easy": 0, "typical": 1, "dense": 2}
 FIELD_KEYS = ["wt_building_type", "wt_total_sqft", "wt_hard_floor_pct", "wt_restroom_fixtures", "wt_breakrooms",

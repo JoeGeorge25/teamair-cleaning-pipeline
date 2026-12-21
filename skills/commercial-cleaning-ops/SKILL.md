@@ -18,7 +18,7 @@ Read `.claude/cleaning-pipeline.local.md` in the project before any stage. It ho
 |---|---|
 | Hours, production rates, frequencies | `references/production-rates.md` |
 | Cost build-up, margin, monthly price, periodic work, bid checks | `references/pricing-model.md` |
-| What each facility type needs (office, medical, school, warehouse, retail, gym, church, property management) | `references/facility-specs.md` |
+| What each facility type needs (office, medical, school, warehouse, retail, gym, property management) | `references/facility-specs.md` |
 | Inspection scoring, complaint handling, crew scheduling | `references/qa-and-operations.md` |
 | Ideal client profile, Apollo.io search filters, lead scoring | `references/prospecting-icp.md` |
 | Email law: CASL consent evidence, CAN-SPAM, unsubscribe handling | `references/compliance.md` |

@@ -32,7 +32,7 @@ GENERIC = ("info", "office", "contact", "sales", "admin", "hello", "support", "s
            "jobs", "careers", "customerservice", "customer.service", "reception", "dispatch", "hr", "billing", "accounts", "help", "team", "quotes", "quote", "estimates")
 SERVICES = {
     "offices": r"\boffice(s| buildings?)\b", "medical": r"\b(medical|healthcare|clinic|dental|hospital)",
-    "schools": r"\b(school|education|campus|daycare|child ?care)", "churches": r"\b(church|worship)",
+    "schools": r"\b(school|education|campus|daycare|child ?care)",
     "warehouses": r"\b(warehouse|industrial|manufactur)", "retail": r"\bretail\b",
     "property management": r"\b(property manage|hoa|apartment|multi-?family)", "gyms": r"\b(gym|fitness)",
     "government": r"\b(government|municipal)", "post-construction": r"\b(post-?construction|construction clean)",

@@ -34,10 +34,6 @@ What each facility type needs in scope, checklists and compliance. Use it for wa
 - **Scope:** equipment wipe-down with gym-safe disinfectant, locker rooms and showers, mats, mirrors.
 - **Walkthrough questions:** 24-hour access, locker room count, pool or sauna.
 
-## Church / place of worship
-- **Scope:** sanctuary after services, fellowship hall and kitchen, classrooms, restrooms; event-driven extra cleans.
-- **Walkthrough questions:** service schedule, events calendar, nursery.
-
 ## Property management / HOA / multi-family
 - **Scope:** lobbies, hallways, elevators, mail rooms, amenity spaces, trash rooms, move-out cleans as add-ons.
 - **Walkthrough questions:** number of buildings, portfolio size (one contract can unlock several sites).

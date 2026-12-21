@@ -408,22 +408,21 @@ CATEGORY_WORDS = {
     "office": r"\boffices?\b|corporate|business park|office building",
     "school": r"\bschools?\b|education|campus|classroom|academy",
     "daycare": r"daycare|day care|child ?care|preschool|early learning",
-    "church": r"church|worship|ministr",
     "warehouse": r"warehouse|industrial|distribution center|manufactur",
     "retail": r"retail|showroom|storefront",
     "gym": r"\bgym|fitness|athletic club",
     "property": r"property manag|\bhoa\b|apartment|multifamily|common areas?",
 }
 ADJACENT = {"medical": ["dental", "office"], "dental": ["medical", "office"], "office": ["medical", "property"],
-            "school": ["daycare", "church"], "daycare": ["school", "church"], "church": ["school", "daycare"],
+            "school": ["daycare", "office"], "daycare": ["school", "office"],
             "warehouse": ["retail", "office"], "retail": ["gym", "office"], "gym": ["retail", "office"],
             "property": ["office", "retail"]}
 TITLES = {"medical": "Practice administrator", "dental": "Office manager", "office": "Property or facilities manager",
           "school": "Business manager or facilities director", "daycare": "Center director",
-          "church": "Church administrator", "warehouse": "Operations or facilities manager",
+          "warehouse": "Operations or facilities manager",
           "retail": "Store or district manager", "gym": "General manager", "property": "Property manager"}
 LABELS = {"medical": "medical office", "dental": "dental office", "office": "office", "school": "school",
-          "daycare": "child care center", "church": "church", "warehouse": "warehouse", "retail": "retail store",
+          "daycare": "child care center", "warehouse": "warehouse", "retail": "retail store",
           "gym": "fitness center", "property": "managed property"}
 EXCLUDE = re.compile(r"staffing|recruit|temp agency|employment agency|virtual office|remote[- ]only|fully remote|"
                      r"registered agent|mailbox", re.I)

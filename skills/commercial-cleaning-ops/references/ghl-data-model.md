@@ -46,7 +46,7 @@ Agents move an opportunity only into the stage they own. Stages marked (user) mo
 ## Contacts
 
 - **Fields:** first/last name, email, phone, company name, address, city, state, website, source = "Apollo.io".
-- **Tags:** `cleaning-lead`, segment tag (`seg-office`, `seg-medical`, `seg-school`, `seg-warehouse`, `seg-property-mgmt`, `seg-retail`, `seg-gym`, `seg-church`), grade tag (`grade-a`, `grade-b`), stage tags, reply tags (`replied`, `hot`, `nurture`), `do-not-contact` (with DND on) for opt-outs and bounces, `client` once won.
+- **Tags:** `cleaning-lead`, segment tag (`seg-office`, `seg-medical`, `seg-school`, `seg-warehouse`, `seg-property-mgmt`, `seg-retail`, `seg-gym`), grade tag (`grade-a`, `grade-b`), stage tags, reply tags (`replied`, `hot`, `nurture`), `do-not-contact` (with DND on) for opt-outs and bounces, `client` once won.
 
 ## Opportunities
 

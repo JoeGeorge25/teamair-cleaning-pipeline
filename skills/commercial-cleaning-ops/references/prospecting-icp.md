@@ -12,7 +12,7 @@ Settings `market` chooses the target: `facilities` (a cleaning contractor findin
 | Warehouse / logistics / light industrial | 25–1,000 employees | Plant Manager, Facilities Manager, Operations Manager, HR Manager |
 | Property management | Firms managing commercial or multi-family portfolios | Property Manager, Regional Property Manager, Facilities Director |
 | Retail / showroom / auto dealership | Multi-location or large single site | Store Manager, General Manager, Operations Director |
-| Gyms, churches | Single site with frequent use | General Manager, Church Administrator |
+| Gyms | Single site with frequent use | General Manager |
 
 ## Apollo.io search approach
 
